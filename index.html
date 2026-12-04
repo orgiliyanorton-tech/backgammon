@@ -163,6 +163,7 @@
     html,
     body {
       width: 100%;
+      height: 100vh;
       height: 100dvh;
       overflow: hidden;
       font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
@@ -194,6 +195,7 @@
       flex-direction: column;
       width: 100%;
       max-width: 1120px;
+      height: 100vh;
       height: 100dvh;
       margin: 0 auto;
       padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
@@ -428,41 +430,53 @@
 
     /* Board Stage */
     .board-stage {
-      flex: 1;
+      flex: 1 1 0%;
       min-height: 0;
+      min-width: 0;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
+      container-type: size;
+      container-name: stage;
     }
 
-    /* Force LTR inside board for universal geometric accuracy */
+    /* Force LTR inside board by default; RTL mirrors board horizontally (left home) */
     .board-frame {
       direction: ltr;
+      container-type: size;
+      container-name: board;
       width: 100%;
-      height: 100%;
-      max-height: 640px;
+      height: min(100%, 640px);
+      height: min(100cqh, 640px);
       background: var(--board-frame);
       border: 2px solid var(--board-frame-border);
       border-radius: 18px;
-      padding: 18px 8px 18px 10px;
+      padding-block: 18px;
+      padding-inline: 10px 8px;
       display: grid;
-      grid-template-columns: 1fr minmax(28px, 6.2%) 1fr minmax(36px, 8.2%);
+      grid-template-columns: minmax(0, 1fr) minmax(28px, 6.2%) minmax(0, 1fr) minmax(36px, 8.2%);
+      grid-template-rows: minmax(0, 1fr);
       gap: 6px;
       box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
       position: relative;
       overflow: hidden;
     }
 
+    .board-frame.mirrored {
+      direction: rtl;
+    }
+
     @media (min-width: 769px) {
       .board-frame {
-        aspect-ratio: 1.46 / 1;
-        height: auto;
+        --board-h: min(100cqh, calc(100cqw / 1.32), 640px);
+        height: var(--board-h);
+        width: min(100cqw, calc(var(--board-h) * 1.86));
         max-height: 100%;
-        width: auto;
         max-width: 100%;
-        min-width: min(100%, 880px);
-        padding: 22px 12px 22px 14px;
+        padding-block: 20px;
+        padding-inline: 14px 12px;
         gap: 10px;
       }
     }
@@ -471,6 +485,9 @@
       background: var(--board-felt);
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
+      height: 100%;
+      min-height: 0;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -480,14 +497,17 @@
 
     .points-row {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-rows: minmax(0, 1fr);
       height: 45.5%;
+      min-height: 0;
       width: 100%;
       position: relative;
     }
 
     .board-mid-lane {
       height: 9%;
+      min-height: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -498,6 +518,8 @@
     .point {
       position: relative;
       height: 100%;
+      min-height: 0;
+      min-width: 0;
       display: flex;
       align-items: center;
       cursor: pointer;
@@ -620,6 +642,7 @@
     .target-indicator {
       position: absolute;
       z-index: 6;
+      direction: ltr;
       min-width: 22px;
       height: 22px;
       padding: 0 5px;
@@ -654,6 +677,7 @@
       z-index: 2;
       width: 100%;
       height: 100%;
+      min-height: 0;
       display: flex;
       align-items: center;
       pointer-events: none;
@@ -668,7 +692,7 @@
     }
 
     .checker {
-      width: min(86%, 44px);
+      width: min(86%, 9.3cqh, 44px);
       aspect-ratio: 1 / 1;
       border-radius: 50%;
       position: relative;
@@ -678,6 +702,14 @@
       font-size: 0.72rem;
       font-weight: 800;
       transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+    }
+
+    .point.top-point .checkers-stack.stack-5 .checker + .checker {
+      margin-top: -1.2cqh;
+    }
+
+    .point.bottom-point .checkers-stack.stack-5 .checker + .checker {
+      margin-bottom: -1.2cqh;
     }
 
     .checker.white {
@@ -726,6 +758,9 @@
       background: var(--board-hinge);
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
+      height: 100%;
+      min-height: 0;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -737,6 +772,7 @@
     .bar-slot {
       width: 100%;
       height: 44%;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -753,7 +789,11 @@
     }
 
     .bar-slot .checker {
-      width: min(88%, 38px);
+      width: min(88%, 8.2cqh, 38px);
+    }
+
+    .bar-slot .checker + .checker {
+      margin-top: -2.2cqh;
     }
 
     .bar-hinge-mark {
@@ -762,6 +802,7 @@
       border-radius: 99px;
       background: var(--border-strong);
       opacity: 0.5;
+      flex-shrink: 0;
     }
 
     /* Bear-Off Tray */
@@ -769,6 +810,9 @@
       background: var(--board-hinge);
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
+      height: 100%;
+      min-height: 0;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -777,7 +821,8 @@
     }
 
     .off-slot {
-      flex: 1;
+      flex: 1 1 0%;
+      min-height: 0;
       background: rgba(0, 0, 0, 0.24);
       border: 1px solid var(--border-subtle);
       border-radius: 8px;
@@ -799,12 +844,13 @@
 
     .off-chips {
       width: 100%;
-      flex: 1;
+      flex: 1 1 0%;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       align-items: center;
-      gap: 2px;
+      gap: min(2px, 0.36cqh);
       overflow: hidden;
       padding-block: 2px;
     }
@@ -815,7 +861,7 @@
 
     .off-chip {
       width: 82%;
-      height: 6px;
+      height: clamp(3px, 1.2cqh, 6px);
       border-radius: 3px;
       flex-shrink: 0;
     }
@@ -1062,16 +1108,32 @@
 
     .modal-card {
       width: 100%;
-      max-width: 440px;
-      max-height: 92dvh;
+      max-width: 450px;
+      max-height: 94vh;
+      max-height: 94dvh;
       overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
       background: var(--surface-1);
       border: 1px solid var(--border-strong);
       border-radius: 22px;
-      padding: 22px 20px;
+      padding: 18px 18px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
       transform: translateY(12px) scale(0.97);
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-card::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .modal-card::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .modal-card::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 99px;
     }
 
     .modal-backdrop.open .modal-card {
@@ -1082,30 +1144,30 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 13px;
     }
 
     .modal-title {
-      font-size: 1.18rem;
+      font-size: 1.14rem;
       font-weight: 900;
     }
 
     .modal-subtitle {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-secondary);
       margin-top: 2px;
     }
 
     .field-group {
-      margin-bottom: 15px;
+      margin-bottom: 12px;
     }
 
     .field-label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--text-secondary);
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
 
     .segmented-grid {
@@ -1125,12 +1187,12 @@
       background: var(--surface-2);
       border: 1.5px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 10px 8px;
+      padding: 8px 7px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       transition: border-color 0.18s ease, background 0.18s ease, transform 0.12s ease;
     }
 
@@ -1404,6 +1466,90 @@
       font-weight: 700;
     }
 
+    /* Short Desktop / Laptop Screens (e.g. 1366x768, 1536x864) */
+    @media (max-height: 700px) and (min-width: 521px) and (min-height: 521px) {
+      .app-shell {
+        padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(5px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+        gap: 6px;
+      }
+
+      .top-bar {
+        padding: 5px 12px;
+      }
+
+      .icon-btn {
+        width: 33px;
+        height: 33px;
+      }
+
+      .scoreboard {
+        padding: 5px 12px;
+      }
+
+      .bottom-dock {
+        padding: 6px 12px;
+      }
+
+      .roll-btn {
+        padding: 8px 20px;
+      }
+
+      .dice-tray {
+        min-height: 34px;
+      }
+
+      .die {
+        width: 33px;
+        height: 33px;
+      }
+
+      .board-frame {
+        padding-block: 18px;
+      }
+
+      .point.top-point .point-number {
+        top: -14px;
+      }
+
+      .point.bottom-point .point-number {
+        bottom: -14px;
+      }
+
+      .modal-card {
+        padding: 14px 16px;
+      }
+
+      .modal-header {
+        margin-bottom: 9px;
+      }
+
+      .field-group {
+        margin-bottom: 8px;
+      }
+
+      .field-label {
+        margin-bottom: 4px;
+      }
+
+      .seg-option {
+        padding: 6px 6px;
+      }
+
+      .toggle-row {
+        padding: 8px 11px;
+        margin-bottom: 10px;
+      }
+
+      .primary-cta {
+        padding: 10px 14px;
+      }
+
+      .modal-credit {
+        margin-top: 10px;
+        padding-top: 9px;
+      }
+    }
+
     /* Compact Mobile Portrait Adjustments */
     @media (max-width: 520px) {
       .app-shell {
@@ -1429,9 +1575,34 @@
       }
 
       .board-frame {
-        padding: 15px 5px 15px 6px;
+        padding-block: 15px;
+        padding-inline: 6px 5px;
         gap: 4px;
         border-radius: 14px;
+      }
+
+      .header-actions {
+        gap: 4px;
+      }
+
+      .icon-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+      }
+
+      .brand-name {
+        font-size: 0.84rem;
+      }
+
+      .match-meta-pill {
+        font-size: 0.64rem;
+        gap: 4px;
+      }
+
+      .dev-credit-pill {
+        padding: 5px 8px;
+        font-size: 0.68rem;
       }
 
       .point-number {
@@ -1562,7 +1733,20 @@
       .board-frame {
         height: 100%;
         width: 100%;
-        padding: 15px 8px;
+        max-height: none;
+        padding: 16px 8px;
+      }
+
+      .point-number {
+        font-size: 0.52rem;
+      }
+
+      .point.top-point .point-number {
+        top: -13px;
+      }
+
+      .point.bottom-point .point-number {
+        bottom: -13px;
       }
     }
   </style>
@@ -1581,8 +1765,10 @@
           </svg>
         </div>
         <div class="brand-titles">
-          <span class="brand-name">تخته نرد مدرن</span>
+          <span class="brand-name" id="brandTitleText">تخته نرد مدرن</span>
           <div class="match-meta-pill">
+            <span id="metaVariantLabel">کلاسیک</span>
+            <span class="meta-dot"></span>
             <span id="metaModeLabel">سه‌گانه</span>
             <span class="meta-dot"></span>
             <span id="metaLevelLabel">سطح تاکتیکی</span>
@@ -1599,6 +1785,14 @@
           </svg>
           <span><span class="credit-prefix">برنامه‌نویسی شده توسط </span><strong>احسان ابافت</strong></span>
         </a>
+        <button class="icon-btn" id="btnFlipBoard" title="قرینه‌سازی جهت تخته (خانه راست / چپ)" aria-label="قرینه‌سازی جهت تخته">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="17 2 21 6 17 10"></polyline>
+            <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+            <polyline points="7 22 3 18 7 14"></polyline>
+            <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+          </svg>
+        </button>
         <button class="icon-btn" id="btnTheme" title="تغییر پوسته" aria-label="تغییر پوسته">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"></circle>
@@ -1778,6 +1972,20 @@
       </div>
 
       <div class="field-group">
+        <span class="field-label">سبک قوانین بازی</span>
+        <div class="segmented-grid cols-2" id="variantOptions">
+          <button type="button" class="seg-option selected" data-variant="classic">
+            <span class="seg-title">کلاسیک (اصلی)</span>
+            <span class="seg-desc">هر که زودتر خالی کند برنده‌ست</span>
+          </button>
+          <button type="button" class="seg-option" data-variant="reverse">
+            <span class="seg-title">تخته نرد برعکس</span>
+            <span class="seg-desc">هر که زودتر خالی کند می‌بازد!</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field-group">
         <span class="field-label">نوع مسابقه</span>
         <div class="segmented-grid cols-2" id="modeOptions">
           <button type="button" class="seg-option" data-mode="single">
@@ -1786,7 +1994,7 @@
           </button>
           <button type="button" class="seg-option selected" data-mode="triple">
             <span class="seg-title">سه‌گانه</span>
-            <span class="seg-desc">مچ ۳ امتیازی (با مارس)</span>
+            <span class="seg-desc" id="tripleModeDesc">مچ ۳ امتیازی (با مارس)</span>
           </button>
         </div>
       </div>
@@ -1827,7 +2035,21 @@
         </div>
       </div>
 
-      <div class="toggle-row" id="autoRollToggle">
+      <div class="field-group">
+        <span class="field-label">جهت چیدمان تخته</span>
+        <div class="segmented-grid cols-2" id="dirOptions">
+          <button type="button" class="seg-option selected" data-dir="right">
+            <span class="seg-title">خانه سمت راست</span>
+            <span class="seg-desc">پادساعت‌گرد (مرسوم)</span>
+          </button>
+          <button type="button" class="seg-option" data-dir="left">
+            <span class="seg-title">خانه سمت چپ (قرینه)</span>
+            <span class="seg-desc">ساعت‌گرد (تخته چپ‌چین)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="toggle-row" id="autoRollToggle" style="margin-bottom:12px">
         <div class="toggle-text">
           <span class="seg-title">پرتاب خودکار تاس من</span>
           <span class="seg-desc">در شروع نوبت شما تاس به‌صورت خودکار ریخته شود</span>
@@ -1917,6 +2139,10 @@
     const MODE_LABELS = {
       single: 'یگانه',
       triple: 'سه‌گانه',
+    };
+    const VARIANT_LABELS = {
+      classic: 'کلاسیک',
+      reverse: 'تخته برعکس',
     };
 
     // 3x3 grid indices (0..8) for standard die faces 1..6
@@ -2279,10 +2505,14 @@
       }
 
       /**
-       * Evaluates round outcome when winner.off === 15
-       * Returns { points: 1|2|3, type: 'normal'|'mars'|'backgammon', label }
+       * Evaluates round outcome when a player clears all 15 checkers.
+       * In 'reverse' (Misère) mode, whoever clears all 15 first LOSES (no Mars/Backgammon).
+       * Returns { points: 1|2|3, type: 'normal'|'mars'|'backgammon'|'reverse', label }
        */
-      static evaluateWinType(state, winnerColor) {
+      static evaluateWinType(state, winnerColor, variant = 'classic') {
+        if (variant === 'reverse') {
+          return { points: 1, type: 'reverse', label: 'برد تخته برعکس' };
+        }
         const loserColor = winnerColor === 'white' ? 'black' : 'white';
         if (state.off[loserColor] > 0) {
           return { points: 1, type: 'normal', label: 'برد عادی' };
@@ -2313,18 +2543,23 @@
        Evaluates from Black's perspective (mirrorState used for White hints!)
        ========================================================================== */
     class BackgammonAI {
-      static chooseBestTurn(state, color, remainingDice, level = 'medium') {
+      static chooseBestTurn(state, color, remainingDice, level = 'medium', variant = 'classic') {
         const turns = BackgammonRules.generateLegalTurns(state, color, remainingDice);
         if (!turns.length) return null;
         if (turns.length === 1) return turns[0];
 
-        // Deduplicate end states while preferring hitting / clean step order
+        const isReverse = variant === 'reverse';
+
+        // Deduplicate end states while preferring hitting (classic) or non-hitting (reverse)
         const byEndHash = new Map();
         for (const turn of turns) {
           const key = BackgammonRules.hashState(turn.endState);
           const hitsInTurn = turn.steps.reduce((acc, s) => acc + (s.hit ? 1 : 0), 0);
           const existing = byEndHash.get(key);
-          if (!existing || hitsInTurn > existing.hitsInTurn) {
+          const betterTie = isReverse
+            ? existing && hitsInTurn < existing.hitsInTurn
+            : existing && hitsInTurn > existing.hitsInTurn;
+          if (!existing || betterTie) {
             byEndHash.set(key, { turn, hitsInTurn });
           }
         }
@@ -2339,12 +2574,22 @@
               : BackgammonRules.mirrorState(turn.endState);
 
           let score = 0;
-          if (level === 'easy') {
-            score = this.evaluateEasy(evalState);
-          } else if (level === 'medium') {
-            score = this.evaluateMedium(evalState);
+          if (isReverse) {
+            if (level === 'easy') {
+              score = this.evaluateReverseEasy(evalState);
+            } else if (level === 'medium') {
+              score = this.evaluateReverseMedium(evalState);
+            } else {
+              score = this.evaluateReverseGrandmaster(evalState);
+            }
           } else {
-            score = this.evaluateGrandmaster(evalState);
+            if (level === 'easy') {
+              score = this.evaluateEasy(evalState);
+            } else if (level === 'medium') {
+              score = this.evaluateMedium(evalState);
+            } else {
+              score = this.evaluateGrandmaster(evalState);
+            }
           }
 
           if (score > bestScore) {
@@ -2492,6 +2737,151 @@
         return score;
       }
 
+      /* ------------------------------------------------------------------------
+         Reverse Backgammon (Misère) Evaluators — Evaluated from Black's perspective
+         Goal: Do NOT bear off all 15 checkers first! Maximize own remaining pips,
+         keep back-checkers outside home board, avoid hitting White, invite White hits,
+         and avoid building blocking primes that trap White.
+         ------------------------------------------------------------------------ */
+      static evaluateReverseEasy(state) {
+        if (state.off.black >= 15) return -100000;
+        if (state.off.white >= 15) return 100000;
+        const pips = BackgammonRules.computePips(state);
+        let score = (pips.black - pips.white) * 0.75;
+        score -= state.off.black * 32;
+        score -= state.bar.white * 28;
+        score += state.bar.black * 24;
+        score += (Math.random() - 0.5) * 62;
+        return score;
+      }
+
+      static evaluateReverseMedium(state) {
+        if (state.off.black >= 15) return -100000;
+        if (state.off.white >= 15) return 100000;
+        const pips = BackgammonRules.computePips(state);
+        let score = (pips.black - pips.white) * 1.2;
+        score -= state.off.black * 52 - state.off.white * 38;
+        score -= state.bar.white * 56;
+        score += state.bar.black * 46;
+        if (!BackgammonRules.canBearOff(state, 'black')) score += 34;
+
+        const pureRace = this.isPureRace(state);
+        for (let i = 0; i < 24; i++) {
+          const cnt = state.points[i];
+          if (cnt <= -2) {
+            // Avoid blocking home/prime points so White can escape and bear off
+            score -= i >= 18 ? 8 : 5;
+          } else if (cnt === -1 && !pureRace && i >= 3) {
+            // Leaving blots where White can send Black back to the bar is advantageous
+            let canBeHit = false;
+            for (let d = 1; d <= 6; d++) {
+              if (i + d <= 23 && state.points[i + d] > 0) canBeHit = true;
+            }
+            if (canBeHit) score += 6 + i * 0.6;
+          }
+        }
+
+        score += (Math.random() - 0.5) * 8;
+        return score;
+      }
+
+      static evaluateReverseGrandmaster(state) {
+        if (state.off.black >= 15) return -100000;
+        if (state.off.white >= 15) return 100000;
+
+        const pips = BackgammonRules.computePips(state);
+        const pureRace = this.isPureRace(state);
+        const blackCanBear = BackgammonRules.canBearOff(state, 'black');
+
+        // Pure Slow-Play Race Endgame
+        if (pureRace) {
+          let raceScore = (pips.black - pips.white) * 3.2;
+          raceScore -= state.off.black * 60;
+          raceScore += state.off.white * 45;
+          if (!blackCanBear) raceScore += 48;
+
+          for (let i = 0; i < 24; i++) {
+            const c = -state.points[i];
+            if (c <= 0) continue;
+            if (i < 18) {
+              // Extra value for keeping stragglers outside home board
+              raceScore += c * 6.5;
+            } else {
+              // Inside home board (18..23), deeper points (18=6pt, 19=5pt) absorb small dice internally
+              raceScore += c * (23 - i) * 2.4;
+            }
+          }
+          return raceScore;
+        }
+
+        // Contact Misère Strategy
+        let blackHomeMade = 0;
+        for (let i = 18; i <= 23; i++) if (state.points[i] <= -2) blackHomeMade++;
+
+        let score = (pips.black - pips.white) * 1.38;
+        score -= state.off.black * 62;
+        score += state.off.white * 46;
+        if (!blackCanBear) score += 44;
+
+        // Hitting White is disastrous (delays White +25 pips); getting hit by White is fantastic!
+        score -= state.bar.white * (68 + blackHomeMade * 16);
+        score += state.bar.black * 54;
+
+        let highestWhiteIdx = state.bar.white > 0 ? 24 : -1;
+        for (let i = 23; i >= 0; i--) {
+          if (state.points[i] > 0) {
+            highestWhiteIdx = i;
+            break;
+          }
+        }
+
+        let deepBackCheckers = 0;
+        let consecutiveMade = 0;
+
+        for (let i = 0; i < 24; i++) {
+          const cnt = -state.points[i];
+          if (cnt > 0 && i <= 5) {
+            deepBackCheckers += cnt;
+          }
+
+          if (cnt >= 2) {
+            // Penalize blocking White's path or closing Black's home board
+            if (i >= 18) {
+              score -= 9.5;
+            } else if (i < highestWhiteIdx) {
+              score -= 10;
+            }
+            if (cnt > 3) {
+              score -= (cnt - 3) * 3.5;
+            }
+
+            consecutiveMade++;
+            if (consecutiveMade >= 2 && i < highestWhiteIdx) {
+              const primePenalty = [0, 0, 10, 24, 42, 64, 90][Math.min(consecutiveMade, 6)];
+              score -= primePenalty;
+            }
+          } else {
+            consecutiveMade = 0;
+          }
+        }
+
+        // Reward keeping 1..4 back-checkers deep in White's home board (0..5) to prevent bearing off
+        score += Math.min(deepBackCheckers, 4) * 13.5;
+
+        // 36-Roll Hit Invitation: leaving single Black blots in front of White gains huge backward pips when hit!
+        for (let b = 0; b < 24; b++) {
+          if (state.points[b] !== -1) continue;
+          const hitsOutOf36 = this.countWhiteHitRolls(state, b);
+          if (hitsOutOf36 > 0) {
+            const hitProb = hitsOutOf36 / 36;
+            const pipGainValue = 9 + b * 1.65;
+            score += hitProb * pipGainValue;
+          }
+        }
+
+        return score;
+      }
+
       /**
        * Counts how many of the 36 possible dice rolls (d1, d2) allow White to hit Black's blot at index `b`
        */
@@ -2570,10 +2960,17 @@
         this.sfx = new SoundFX();
 
         this.settings = {
+          variant: 'classic', // 'classic' | 'reverse'
           mode: 'triple', // 'single' | 'triple'
           level: 'medium', // 'easy' | 'medium' | 'hard'
           theme: 'obsidian',
+          boardDir: 'right', // 'right' | 'left'
           autoRoll: false,
+        };
+
+        this.pendingSetup = {
+          variant: 'classic',
+          mode: 'triple',
         };
 
         this.match = {
@@ -2607,14 +3004,18 @@
 
       cacheDOM() {
         this.dom = {
+          brandTitleText: document.getElementById('brandTitleText'),
+          metaVariantLabel: document.getElementById('metaVariantLabel'),
           metaModeLabel: document.getElementById('metaModeLabel'),
           metaLevelLabel: document.getElementById('metaLevelLabel'),
           aiTitleLabel: document.getElementById('aiTitleLabel'),
+          btnFlipBoard: document.getElementById('btnFlipBoard'),
           btnTheme: document.getElementById('btnTheme'),
           btnSound: document.getElementById('btnSound'),
           iconSoundOn: document.getElementById('iconSoundOn'),
           iconSoundOff: document.getElementById('iconSoundOff'),
           btnSettings: document.getElementById('btnSettings'),
+          boardFrame: document.getElementById('boardFrame'),
 
           cardWhite: document.getElementById('cardWhite'),
           cardBlack: document.getElementById('cardBlack'),
@@ -2650,9 +3051,12 @@
 
           setupModal: document.getElementById('setupModal'),
           btnCloseSetup: document.getElementById('btnCloseSetup'),
+          variantOptions: document.getElementById('variantOptions'),
           modeOptions: document.getElementById('modeOptions'),
+          tripleModeDesc: document.getElementById('tripleModeDesc'),
           levelOptions: document.getElementById('levelOptions'),
           themeOptions: document.getElementById('themeOptions'),
+          dirOptions: document.getElementById('dirOptions'),
           autoRollToggle: document.getElementById('autoRollToggle'),
           btnStartNewMatch: document.getElementById('btnStartNewMatch'),
           btnResumeMatch: document.getElementById('btnResumeMatch'),
@@ -2726,6 +3130,11 @@
 
       bindEvents() {
         // Header controls
+        this.dom.btnFlipBoard.addEventListener('click', () => {
+          const nextDir = this.settings.boardDir === 'right' ? 'left' : 'right';
+          this.applyBoardDirection(nextDir, true);
+        });
+
         this.dom.btnTheme.addEventListener('click', () => {
           const nextIdx = (THEMES.indexOf(this.settings.theme) + 1) % THEMES.length;
           this.applyTheme(THEMES[nextIdx]);
@@ -2743,10 +3152,17 @@
         this.dom.btnResumeMatch.addEventListener('click', () => this.closeSetupModal());
 
         // Segmented Setup Options
+        this.dom.variantOptions.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-variant]');
+          if (!btn) return;
+          this.pendingSetup.variant = btn.dataset.variant;
+          this.syncSetupSelections();
+        });
+
         this.dom.modeOptions.addEventListener('click', (e) => {
           const btn = e.target.closest('[data-mode]');
           if (!btn) return;
-          this.settings.mode = btn.dataset.mode;
+          this.pendingSetup.mode = btn.dataset.mode;
           this.syncSetupSelections();
         });
 
@@ -2755,6 +3171,7 @@
           if (!btn) return;
           this.settings.level = btn.dataset.level;
           this.syncSetupSelections();
+          this.renderHeaderAndScores();
         });
 
         this.dom.themeOptions.addEventListener('click', (e) => {
@@ -2762,6 +3179,12 @@
           if (!btn) return;
           this.applyTheme(btn.dataset.themeOpt);
           this.syncSetupSelections();
+        });
+
+        this.dom.dirOptions.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-dir]');
+          if (!btn) return;
+          this.applyBoardDirection(btn.dataset.dir, false);
         });
 
         this.dom.autoRollToggle.addEventListener('click', () => {
@@ -2834,9 +3257,35 @@
         this.syncSetupSelections();
       }
 
+      applyBoardDirection(dir, announce = false) {
+        this.settings.boardDir = dir;
+        const isLeft = dir === 'left';
+        this.dom.boardFrame.classList.toggle('mirrored', isLeft);
+        this.dom.btnFlipBoard.classList.toggle('active', isLeft);
+        this.syncSetupSelections();
+        if (announce) {
+          this.showToast(
+            isLeft ? 'چیدمان تخته: خانه سمت چپ (ساعت‌گرد)' : 'چیدمان تخته: خانه سمت راست (پادساعت‌گرد)',
+            1350
+          );
+        }
+      }
+
       syncSetupSelections() {
+        const selVariant = this.pendingSetup ? this.pendingSetup.variant : this.settings.variant;
+        const selMode = this.pendingSetup ? this.pendingSetup.mode : this.settings.mode;
+
+        this.dom.variantOptions.querySelectorAll('.seg-option').forEach((el) => {
+          el.classList.toggle('selected', el.dataset.variant === selVariant);
+        });
+        if (this.dom.tripleModeDesc) {
+          this.dom.tripleModeDesc.textContent =
+            selVariant === 'reverse'
+              ? 'مچ ۳ امتیازی (اولین به ۳ برد)'
+              : 'مچ ۳ امتیازی (با مارس)';
+        }
         this.dom.modeOptions.querySelectorAll('.seg-option').forEach((el) => {
-          el.classList.toggle('selected', el.dataset.mode === this.settings.mode);
+          el.classList.toggle('selected', el.dataset.mode === selMode);
         });
         this.dom.levelOptions.querySelectorAll('.seg-option').forEach((el) => {
           el.classList.toggle('selected', el.dataset.level === this.settings.level);
@@ -2844,10 +3293,17 @@
         this.dom.themeOptions.querySelectorAll('.seg-option').forEach((el) => {
           el.classList.toggle('selected', el.dataset.themeOpt === this.settings.theme);
         });
+        this.dom.dirOptions.querySelectorAll('.seg-option').forEach((el) => {
+          el.classList.toggle('selected', el.dataset.dir === this.settings.boardDir);
+        });
         this.dom.autoRollToggle.classList.toggle('active', this.settings.autoRoll);
       }
 
       openSetupModal() {
+        this.pendingSetup = {
+          variant: this.settings.variant,
+          mode: this.settings.mode,
+        };
         this.syncSetupSelections();
         const canResume = this.match.active && this.phase !== 'round_over';
         this.dom.btnCloseSetup.style.display = canResume ? '' : 'none';
@@ -2863,6 +3319,8 @@
          Match & Round Lifecycle
          ======================================================================== */
       startNewMatch() {
+        this.settings.variant = this.pendingSetup.variant;
+        this.settings.mode = this.pendingSetup.mode;
         this.match = {
           active: true,
           scoreWhite: 0,
@@ -2890,11 +3348,15 @@
         this.clearSelection();
         this.renderAll();
 
-        const roundBanner =
-          this.match.targetScore === 1
+        const isReverse = this.settings.variant === 'reverse';
+        const roundBanner = isReverse
+          ? this.match.targetScore === 1
+            ? 'تخته نرد برعکس — دیرتر خالی کن تا ببری!'
+            : `دست ${toFa(this.match.round)} تخته برعکس — دیرتر خالی کن!`
+          : this.match.targetScore === 1
             ? 'بازی یگانه آغاز شد — نوبت شماست'
             : `دست ${toFa(this.match.round)} از مسابقه سه‌گانه`;
-        this.showToast(roundBanner, 1500);
+        this.showToast(roundBanner, 1750);
 
         if (this.turn === 'white' && this.settings.autoRoll) {
           setTimeout(() => {
@@ -3008,17 +3470,21 @@
 
             const destKey = step.to;
             const existing = this.validDestinations.get(destKey);
-            // Prefer shorter chain if reaching same point, or hitting chain on tie
+            const isReverse = this.settings.variant === 'reverse';
+            const preferTie = isReverse
+              ? !anyHit && existing?.hit
+              : anyHit && !existing?.hit;
+            // Prefer shorter chain if reaching same point; on tie prefer hit (classic) or non-hit (reverse)
             if (
               !existing ||
               chainSteps.length < existing.steps.length ||
-              (chainSteps.length === existing.steps.length && anyHit && !existing.hit)
+              (chainSteps.length === existing.steps.length && preferTie)
             ) {
               const label = chainSteps.map((s) => toFa(s.die)).join('+');
               this.validDestinations.set(destKey, {
                 steps: chainSteps.slice(),
                 label,
-                hit: step.hit,
+                hit: anyHit,
               });
             }
 
@@ -3093,7 +3559,8 @@
           await this.performAnimatedStep('white', step);
 
           if (this.state.off.white >= 15) {
-            this.finishRound('white');
+            const winner = this.settings.variant === 'reverse' ? 'black' : 'white';
+            this.finishRound(winner, 'white');
             return;
           }
         }
@@ -3137,7 +3604,13 @@
       showHint() {
         if (this.phase !== 'moving' || this.turn !== 'white') return;
         const remDice = this.getRemainingDiceValues();
-        const bestTurn = BackgammonAI.chooseBestTurn(this.state, 'white', remDice, 'hard');
+        const bestTurn = BackgammonAI.chooseBestTurn(
+          this.state,
+          'white',
+          remDice,
+          'hard',
+          this.settings.variant
+        );
         if (!bestTurn || !bestTurn.steps.length) return;
 
         const first = bestTurn.steps[0];
@@ -3147,7 +3620,8 @@
 
         const fromText = first.from === 'bar' ? 'بار' : `خانه ${toFa(first.from + 1)}`;
         const toText = first.to === 'off' ? 'خروج' : `خانه ${toFa(first.to + 1)}`;
-        this.showToast(`پیشنهاد استاد: ${fromText} ← ${toText}`, 1800);
+        const prefix = this.settings.variant === 'reverse' ? 'پیشنهاد استاد (برعکس)' : 'پیشنهاد استاد';
+        this.showToast(`${prefix}: ${fromText} ← ${toText}`, 1850);
       }
 
       /* ========================================================================
@@ -3160,7 +3634,8 @@
           this.state,
           'black',
           remDice,
-          this.settings.level
+          this.settings.level,
+          this.settings.variant
         );
 
         if (!chosen || !chosen.steps.length) {
@@ -3173,7 +3648,8 @@
           if (this.phase !== 'ai_thinking') return;
           await this.performAnimatedStep('black', step);
           if (this.state.off.black >= 15) {
-            this.finishRound('black');
+            const winner = this.settings.variant === 'reverse' ? 'white' : 'black';
+            this.finishRound(winner, 'black');
             return;
           }
           await new Promise((r) => setTimeout(r, 170));
@@ -3314,12 +3790,17 @@
       /* ========================================================================
          Round & Match Completion
          ======================================================================== */
-      finishRound(winnerColor) {
+      finishRound(winnerColor, clearedColor = winnerColor) {
         this.phase = 'round_over';
         this.clearSelection();
         this.hintMove = null;
 
-        const outcome = BackgammonRules.evaluateWinType(this.state, winnerColor);
+        const isReverse = this.settings.variant === 'reverse';
+        const outcome = BackgammonRules.evaluateWinType(
+          this.state,
+          winnerColor,
+          this.settings.variant
+        );
         const ptsAwarded = this.match.targetScore === 1 ? 1 : outcome.points;
 
         if (winnerColor === 'white') {
@@ -3343,18 +3824,30 @@
 
         if (matchDone) {
           this.dom.resTitle.textContent = isPlayer
-            ? 'قهرمانی در مسابقه!'
+            ? isReverse
+              ? 'قهرمانی در تخته نرد برعکس!'
+              : 'قهرمانی در مسابقه!'
             : 'پایان مسابقه — برد هوش مصنوعی';
-          this.dom.resSubtitle.textContent =
-            this.match.targetScore === 1
-              ? `بازی یگانه با نتیجه ${outcome.label} به پایان رسید.`
-              : `مسابقه سه‌گانه در دست ${toFa(this.match.round)} به پایان رسید.`;
+          if (isReverse) {
+            this.dom.resSubtitle.textContent = isPlayer
+              ? 'حریف مجبور شد تمام مهره‌هایش را زودتر خارج کند و شما برنده شدید!'
+              : 'تمام مهره‌های شما زودتر از تخته خارج شد (در تخته برعکس، آخرین نفر برنده است).';
+          } else {
+            this.dom.resSubtitle.textContent =
+              this.match.targetScore === 1
+                ? `بازی یگانه با نتیجه ${outcome.label} به پایان رسید.`
+                : `مسابقه سه‌گانه در دست ${toFa(this.match.round)} به پایان رسید.`;
+          }
           this.dom.btnResultPrimary.textContent = 'بازی دوباره';
         } else {
           this.dom.resTitle.textContent = isPlayer
             ? `برد دست ${toFa(this.match.round)} برای شما!`
             : `دست ${toFa(this.match.round)} به سود هوش مصنوعی`;
-          this.dom.resSubtitle.textContent = `اولین بازیکنی که به امتیاز ${toFa(this.match.targetScore)} برسد برنده نهایی است.`;
+          this.dom.resSubtitle.textContent = isReverse
+            ? isPlayer
+              ? `حریف زودتر خالی کرد! اولین نفر به امتیاز ${toFa(this.match.targetScore)} قهرمان است.`
+              : `مهره‌های شما زودتر خارج شد! اولین نفر به امتیاز ${toFa(this.match.targetScore)} قهرمان است.`
+            : `اولین بازیکنی که به امتیاز ${toFa(this.match.targetScore)} برسد برنده نهایی است.`;
           this.dom.btnResultPrimary.textContent = 'شروع دست بعدی';
         }
 
@@ -3387,9 +3880,18 @@
       }
 
       renderHeaderAndScores() {
+        const isReverse = this.settings.variant === 'reverse';
+        this.dom.brandTitleText.textContent = isReverse ? 'تخته نرد برعکس' : 'تخته نرد مدرن';
+        this.dom.metaVariantLabel.textContent = VARIANT_LABELS[this.settings.variant];
         this.dom.metaModeLabel.textContent = MODE_LABELS[this.settings.mode];
         this.dom.metaLevelLabel.textContent = LEVEL_LABELS[this.settings.level];
         this.dom.aiTitleLabel.textContent = `حریف (${LEVEL_LABELS[this.settings.level].replace('سطح ', '')})`;
+        this.dom.offWhiteSlot.title = isReverse
+          ? 'خروج مهره‌های سفید (در تخته برعکس رسیدن به ۱۵ یعنی باخت!)'
+          : 'خروج مهره‌های سفید';
+        this.dom.offBlackSlot.title = isReverse
+          ? 'خروج مهره‌های سیاه (در تخته برعکس رسیدن به ۱۵ یعنی باخت!)'
+          : 'خروج مهره‌های سیاه';
 
         const pips = BackgammonRules.computePips(this.state);
         this.dom.pipWhite.textContent = `${toFa(pips.white)} پیپ`;
@@ -3432,22 +3934,20 @@
           const { stack } = this.pointElements.get(idx);
           stack.innerHTML = '';
           const raw = this.state.points[idx];
-          if (raw === 0) continue;
+          if (raw === 0) {
+            stack.classList.remove('stack-5');
+            continue;
+          }
 
           const color = raw > 0 ? 'white' : 'black';
           const count = Math.abs(raw);
           const displayCount = Math.min(count, 5);
-          const isTop = idx >= 12;
+          stack.classList.toggle('stack-5', displayCount === 5);
 
           for (let c = 0; c < displayCount; c++) {
             const checker = document.createElement('div');
             const isTopmost = c === displayCount - 1;
             checker.className = `checker ${color}${isTopmost && movableSources.has(idx) ? ' movable-top' : ''}`;
-
-            // Slight compact spacing if 5 checkers
-            if (displayCount === 5 && c > 0) {
-              checker.style[isTop ? 'marginTop' : 'marginBottom'] = '-14%';
-            }
 
             if (isTopmost && count > 5) {
               const badge = document.createElement('span');
@@ -3477,7 +3977,6 @@
           const ch = document.createElement('div');
           const isLast = i === visible - 1;
           ch.className = `checker ${color}${isLast && isMovable ? ' movable-top' : ''}`;
-          if (i > 0) ch.style.marginTop = '-24%';
           if (isLast && count > 1) {
             const badge = document.createElement('span');
             badge.className = 'stack-count';
