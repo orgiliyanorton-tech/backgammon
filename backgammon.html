@@ -1,0 +1,3606 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0e14" />
+  <title>تخته نرد مدرن | Backgammon Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    [data-theme="obsidian"] {
+      --bg-app: #090b10;
+      --bg-radial: radial-gradient(circle at 50% 0%, #161b28 0%, #090b10 72%);
+      --surface-1: rgba(20, 25, 36, 0.88);
+      --surface-2: rgba(29, 36, 52, 0.92);
+      --surface-3: #242d40;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #f3f5f9;
+      --text-secondary: #9ca6ba;
+      --text-muted: #647087;
+
+      --accent: #e5b869;
+      --accent-strong: #f2c97d;
+      --accent-glow: rgba(229, 184, 105, 0.28);
+      --accent-contrast: #12151e;
+      --valid-color: #34d399;
+      --valid-glow: rgba(52, 211, 153, 0.26);
+      --hint-color: #fbbf24;
+      --danger-color: #f87171;
+
+      /* Board palette */
+      --board-frame: #151a26;
+      --board-frame-border: #2a3348;
+      --board-felt: #0f131d;
+      --board-hinge: #192030;
+      --point-even: #252f45;
+      --point-odd: #4a3b31;
+      --point-even-stroke: rgba(255, 255, 255, 0.05);
+      --point-odd-stroke: rgba(229, 184, 105, 0.12);
+
+      /* Checkers */
+      --white-fill: radial-gradient(circle at 32% 28%, #ffffff 0%, #e4e8f0 58%, #bfc7d6 100%);
+      --white-ring: #ffffff;
+      --white-border: #99a3b5;
+      --white-text: #141821;
+
+      --black-fill: radial-gradient(circle at 32% 28%, #3c4559 0%, #1c212d 62%, #0e1118 100%);
+      --black-ring: rgba(229, 184, 105, 0.45);
+      --black-border: #434d63;
+      --black-text: #f3f5f9;
+
+      --die-white-bg: linear-gradient(145deg, #ffffff, #dfe4ee);
+      --die-white-pip: #121620;
+      --die-black-bg: linear-gradient(145deg, #2a3244, #161b26);
+      --die-black-pip: #f2c97d;
+    }
+
+    [data-theme="monochrome"] {
+      --bg-app: #000000;
+      --bg-radial: radial-gradient(circle at 50% 0%, #111111 0%, #000000 75%);
+      --surface-1: rgba(14, 14, 14, 0.94);
+      --surface-2: rgba(24, 24, 24, 0.96);
+      --surface-3: #262626;
+      --border-subtle: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.32);
+      --text-primary: #ffffff;
+      --text-secondary: #a3a3a3;
+      --text-muted: #666666;
+
+      --accent: #ffffff;
+      --accent-strong: #e5e5e5;
+      --accent-glow: rgba(255, 255, 255, 0.22);
+      --accent-contrast: #000000;
+      --valid-color: #ffffff;
+      --valid-glow: rgba(255, 255, 255, 0.24);
+      --hint-color: #d4d4d4;
+      --danger-color: #ef4444;
+
+      --board-frame: #080808;
+      --board-frame-border: #333333;
+      --board-felt: #030303;
+      --board-hinge: #121212;
+      --point-even: #1b1b1b;
+      --point-odd: #383838;
+      --point-even-stroke: rgba(255, 255, 255, 0.15);
+      --point-odd-stroke: rgba(255, 255, 255, 0.28);
+
+      --white-fill: radial-gradient(circle at 35% 30%, #ffffff 0%, #ededed 70%, #d4d4d4 100%);
+      --white-ring: #000000;
+      --white-border: #ffffff;
+      --white-text: #000000;
+
+      --black-fill: radial-gradient(circle at 35% 30%, #262626 0%, #0a0a0a 72%, #000000 100%);
+      --black-ring: rgba(255, 255, 255, 0.65);
+      --black-border: #737373;
+      --black-text: #ffffff;
+
+      --die-white-bg: linear-gradient(145deg, #ffffff, #e5e5e5);
+      --die-white-pip: #000000;
+      --die-black-bg: linear-gradient(145deg, #222222, #0a0a0a);
+      --die-black-pip: #ffffff;
+    }
+
+    [data-theme="walnut"] {
+      --bg-app: #16100c;
+      --bg-radial: radial-gradient(circle at 50% 0%, #2b1e16 0%, #140e0a 75%);
+      --surface-1: rgba(36, 25, 18, 0.92);
+      --surface-2: rgba(51, 36, 26, 0.95);
+      --surface-3: #422e21;
+      --border-subtle: rgba(245, 222, 190, 0.12);
+      --border-strong: rgba(245, 222, 190, 0.24);
+      --text-primary: #fbf4eb;
+      --text-secondary: #cbb69d;
+      --text-muted: #8f7961;
+
+      --accent: #e09f50;
+      --accent-strong: #efb366;
+      --accent-glow: rgba(224, 159, 80, 0.28);
+      --accent-contrast: #1f140d;
+      --valid-color: #4ade80;
+      --valid-glow: rgba(74, 222, 128, 0.26);
+      --hint-color: #fbbf24;
+      --danger-color: #f87171;
+
+      --board-frame: #2c1b11;
+      --board-frame-border: #523523;
+      --board-felt: #21150e;
+      --board-hinge: #362216;
+      --point-even: #5c3c28;
+      --point-odd: #b58c63;
+      --point-even-stroke: rgba(255, 238, 214, 0.08);
+      --point-odd-stroke: rgba(255, 238, 214, 0.16);
+
+      --white-fill: radial-gradient(circle at 32% 28%, #fffdf9 0%, #efe2cc 62%, #d5c1a1 100%);
+      --white-ring: #fffaf0;
+      --white-border: #b59e7d;
+      --white-text: #2a1a10;
+
+      --black-fill: radial-gradient(circle at 32% 28%, #472d1f 0%, #24150d 65%, #140b06 100%);
+      --black-ring: rgba(224, 159, 80, 0.5);
+      --black-border: #694530;
+      --black-text: #fbf4eb;
+
+      --die-white-bg: linear-gradient(145deg, #fffaf0, #e6d5b8);
+      --die-white-pip: #26170e;
+      --die-black-bg: linear-gradient(145deg, #3b2518, #1f130c);
+      --die-black-pip: #f3c88b;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      background: var(--bg-app);
+      background-image: var(--bg-radial);
+      color: var(--text-primary);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      background: none;
+      color: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.42;
+    }
+
+    /* Main Shell */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 1120px;
+      height: 100dvh;
+      margin: 0 auto;
+      padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+      gap: 8px;
+    }
+
+    /* Top Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 7px 12px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .match-meta-pill {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .meta-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+      transition: transform 0.15s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn:active:not(:disabled) {
+      transform: scale(0.93);
+    }
+
+    .icon-btn.active {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Scoreboard Strip */
+    .scoreboard {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 7px 12px;
+      flex-shrink: 0;
+    }
+
+    .player-card {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      padding: 4px 8px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .player-card.opponent {
+      justify-self: end;
+      flex-direction: row-reverse;
+      text-align: left;
+    }
+
+    .player-card.active-turn {
+      background: var(--surface-2);
+      border-color: var(--accent);
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+
+    .checker-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .checker-avatar.white {
+      background: var(--white-fill);
+      border: 1.5px solid var(--white-border);
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.5), 0 2px 5px rgba(0,0,0,0.4);
+    }
+
+    .checker-avatar.black {
+      background: var(--black-fill);
+      border: 1.5px solid var(--black-border);
+      box-shadow: inset 0 0 0 2px var(--black-ring), 0 2px 5px rgba(0,0,0,0.5);
+    }
+
+    .player-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .player-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .player-card.opponent .player-name-row {
+      flex-direction: row-reverse;
+    }
+
+    .pip-label {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .score-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 10px;
+      border-inline: 1px solid var(--border-subtle);
+    }
+
+    .score-digits {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.12rem;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+
+    .score-divider {
+      color: var(--text-muted);
+      font-weight: 400;
+      font-size: 0.9rem;
+    }
+
+    .score-pips-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 3px;
+    }
+
+    .score-dots {
+      display: flex;
+      gap: 3px;
+    }
+
+    .score-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: 1px solid var(--text-muted);
+      background: transparent;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .score-dot.filled {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Board Stage */
+    .board-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Force LTR inside board for universal geometric accuracy */
+    .board-frame {
+      direction: ltr;
+      width: 100%;
+      height: 100%;
+      max-height: 640px;
+      background: var(--board-frame);
+      border: 2px solid var(--board-frame-border);
+      border-radius: 18px;
+      padding: 18px 8px 18px 10px;
+      display: grid;
+      grid-template-columns: 1fr minmax(28px, 6.2%) 1fr minmax(36px, 8.2%);
+      gap: 6px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 769px) {
+      .board-frame {
+        aspect-ratio: 1.46 / 1;
+        height: auto;
+        max-height: 100%;
+        width: auto;
+        max-width: 100%;
+        min-width: min(100%, 880px);
+        padding: 22px 12px 22px 14px;
+        gap: 10px;
+      }
+    }
+
+    .board-half {
+      background: var(--board-felt);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: visible;
+    }
+
+    .points-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      height: 45.5%;
+      width: 100%;
+      position: relative;
+    }
+
+    .board-mid-lane {
+      height: 9%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    /* Individual Point */
+    .point {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      padding-inline: 1px;
+    }
+
+    .point.top-point {
+      flex-direction: column;
+      justify-content: flex-start;
+      padding-top: 3px;
+    }
+
+    .point.bottom-point {
+      flex-direction: column-reverse;
+      justify-content: flex-start;
+      padding-bottom: 3px;
+    }
+
+    .point-number {
+      position: absolute;
+      font-size: 0.58rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      pointer-events: none;
+      letter-spacing: 0;
+      line-height: 1;
+    }
+
+    .point.top-point .point-number {
+      top: -15px;
+    }
+
+    .point.bottom-point .point-number {
+      bottom: -15px;
+    }
+
+    .point-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+
+    .point.even .point-tri {
+      fill: var(--point-even);
+      stroke: var(--point-even-stroke);
+      stroke-width: 1.2;
+    }
+
+    .point.odd .point-tri {
+      fill: var(--point-odd);
+      stroke: var(--point-odd-stroke);
+      stroke-width: 1.2;
+    }
+
+    /* Selectable & Target States */
+    .point.selectable:hover .point-svg {
+      filter: brightness(1.18);
+    }
+
+    .point.selected-source::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 75%);
+      border: 1.5px solid var(--accent);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .point.valid-target {
+      z-index: 4;
+    }
+
+    .point.valid-target::before {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border-radius: 8px;
+      background: var(--valid-glow);
+      border: 1.5px dashed var(--valid-color);
+      pointer-events: none;
+      z-index: 1;
+      animation: pulseTarget 1.4s ease-in-out infinite;
+    }
+
+    .point.hint-source::after,
+    .bar-slot.hint-source::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      border: 2px solid var(--hint-color);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.45);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .point.hint-target::before,
+    .off-slot.hint-target::before {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border-radius: 8px;
+      background: rgba(251, 191, 36, 0.22);
+      border: 2px solid var(--hint-color);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    @keyframes pulseTarget {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+
+    .target-indicator {
+      position: absolute;
+      z-index: 6;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--valid-color);
+      color: #062117;
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+    }
+
+    .point.top-point .target-indicator {
+      bottom: 8%;
+    }
+
+    .point.bottom-point .target-indicator {
+      top: 8%;
+    }
+
+    .target-indicator.hit-badge {
+      background: var(--danger-color);
+      color: #ffffff;
+    }
+
+    /* Checkers */
+    .checkers-stack {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .point.top-point .checkers-stack {
+      flex-direction: column;
+    }
+
+    .point.bottom-point .checkers-stack {
+      flex-direction: column-reverse;
+    }
+
+    .checker {
+      width: min(86%, 44px);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      position: relative;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+    }
+
+    .checker.white {
+      background: var(--white-fill);
+      border: 1.5px solid var(--white-border);
+      color: var(--white-text);
+      box-shadow: inset 0 0 0 2.5px rgba(255, 255, 255, 0.55), 0 3px 6px rgba(0, 0, 0, 0.42);
+    }
+
+    .checker.black {
+      background: var(--black-fill);
+      border: 1.5px solid var(--black-border);
+      color: var(--black-text);
+      box-shadow: inset 0 0 0 2.5px var(--black-ring), 0 3px 6px rgba(0, 0, 0, 0.52);
+    }
+
+    .checker::after {
+      content: '';
+      position: absolute;
+      inset: 22%;
+      border-radius: 50%;
+      border: 1px solid rgba(128, 128, 128, 0.22);
+      pointer-events: none;
+    }
+
+    .point.selectable .checker.movable-top,
+    .bar-slot.selectable .checker.movable-top {
+      box-shadow: 0 0 0 2px var(--accent), 0 4px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .point.selected-source .checker.movable-top,
+    .bar-slot.selected-source .checker.movable-top {
+      transform: scale(1.1);
+      box-shadow: 0 0 0 3px var(--accent), 0 6px 14px rgba(0, 0, 0, 0.6);
+      z-index: 10;
+    }
+
+    .stack-count {
+      position: relative;
+      z-index: 2;
+      line-height: 1;
+    }
+
+    /* Center Bar */
+    .bar-column {
+      background: var(--board-hinge);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 2px;
+      position: relative;
+    }
+
+    .bar-slot {
+      width: 100%;
+      height: 44%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      position: relative;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .bar-slot.selected-source {
+      background: var(--accent-glow);
+      border: 1.5px solid var(--accent);
+    }
+
+    .bar-slot .checker {
+      width: min(88%, 38px);
+    }
+
+    .bar-hinge-mark {
+      width: 6px;
+      height: 22px;
+      border-radius: 99px;
+      background: var(--border-strong);
+      opacity: 0.5;
+    }
+
+    /* Bear-Off Tray */
+    .off-tray {
+      background: var(--board-hinge);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 6px 4px;
+      gap: 8px;
+    }
+
+    .off-slot {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 3px;
+      position: relative;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .off-slot.valid-target {
+      border: 1.5px dashed var(--valid-color);
+      background: var(--valid-glow);
+      animation: pulseTarget 1.4s ease-in-out infinite;
+    }
+
+    .off-chips {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 2px;
+      overflow: hidden;
+      padding-block: 2px;
+    }
+
+    .off-slot.top-off .off-chips {
+      justify-content: flex-start;
+    }
+
+    .off-chip {
+      width: 82%;
+      height: 6px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .off-chip.white {
+      background: linear-gradient(90deg, #cfd6e3, #ffffff, #cfd6e3);
+      border: 0.5px solid rgba(0, 0, 0, 0.3);
+    }
+
+    .off-chip.black {
+      background: linear-gradient(90deg, #1b202c, #434e66, #1b202c);
+      border: 0.5px solid var(--accent);
+    }
+
+    .off-count {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .off-slot .target-indicator {
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    /* Center Board Floating Toast / Banner */
+    .board-toast {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.92);
+      direction: rtl;
+      background: rgba(12, 15, 22, 0.94);
+      border: 1px solid var(--accent);
+      color: var(--text-primary);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      z-index: 25;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .board-toast.visible {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Bottom Dock */
+    .bottom-dock {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 8px 12px;
+      flex-shrink: 0;
+    }
+
+    .dock-side {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dock-side.end {
+      justify-content: flex-end;
+    }
+
+    .dock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .dock-btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: var(--surface-3);
+    }
+
+    .dock-btn:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .dock-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .roll-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      font-size: 0.88rem;
+      font-weight: 800;
+      box-shadow: 0 4px 18px var(--accent-glow);
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .roll-btn:hover:not(:disabled) {
+      background: var(--accent-strong);
+    }
+
+    .roll-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    /* Dice Display */
+    .dice-tray {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      cursor: pointer;
+    }
+
+    .die {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      padding: 5px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      place-items: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .die.white {
+      background: var(--die-white-bg);
+    }
+
+    .die.black {
+      background: var(--die-black-bg);
+      border: 1px solid var(--border-strong);
+    }
+
+    .die.used {
+      opacity: 0.26;
+      transform: scale(0.88);
+    }
+
+    .die.rolling {
+      animation: rollShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes rollShake {
+      0% { transform: rotate(0deg) scale(0.82); }
+      25% { transform: rotate(-18deg) scale(1.08); }
+      50% { transform: rotate(16deg) scale(1.05); }
+      75% { transform: rotate(-8deg) scale(1.02); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .die-pip {
+      width: 5.5px;
+      height: 5.5px;
+      border-radius: 50%;
+      opacity: 0;
+    }
+
+    .die.white .die-pip.on {
+      background: var(--die-white-pip);
+      opacity: 1;
+    }
+
+    .die.black .die-pip.on {
+      background: var(--die-black-pip);
+      opacity: 1;
+    }
+
+    .status-text {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Flying Animation Layer */
+    .flying-checker {
+      position: fixed;
+      border-radius: 50%;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .flying-checker.white {
+      background: var(--white-fill);
+      border: 1.5px solid var(--white-border);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55);
+    }
+
+    .flying-checker.black {
+      background: var(--black-fill);
+      border: 1.5px solid var(--black-border);
+      box-shadow: inset 0 0 0 2px var(--black-ring), 0 10px 22px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 11, 0.76);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: var(--surface-1);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 22px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      transform: translateY(12px) scale(0.97);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 1.18rem;
+      font-weight: 900;
+    }
+
+    .modal-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .field-group {
+      margin-bottom: 15px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
+    }
+
+    .segmented-grid {
+      display: grid;
+      gap: 7px;
+    }
+
+    .segmented-grid.cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .segmented-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .seg-option {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.12s ease;
+    }
+
+    .seg-option:active {
+      transform: scale(0.97);
+    }
+
+    .seg-option.selected {
+      border-color: var(--accent);
+      background: var(--surface-3);
+      box-shadow: 0 0 0 1px var(--accent) inset;
+    }
+
+    .seg-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .seg-desc {
+      font-size: 0.67rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    .toggle-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toggle-switch {
+      width: 42px;
+      height: 24px;
+      border-radius: 99px;
+      background: var(--surface-3);
+      border: 1px solid var(--border-strong);
+      position: relative;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .toggle-row.active .toggle-switch {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .toggle-row.active .toggle-switch::after {
+      transform: translateX(18px);
+      background: var(--accent-contrast);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .primary-cta {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 13px;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-align: center;
+      box-shadow: 0 6px 20px var(--accent-glow);
+      transition: transform 0.14s ease, background 0.2s ease;
+    }
+
+    .primary-cta:hover {
+      background: var(--accent-strong);
+    }
+
+    .primary-cta:active {
+      transform: scale(0.98);
+    }
+
+    .secondary-cta {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Result Modal Stats */
+    .result-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .result-hero {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .result-score-box {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .stat-tile {
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .stat-lbl {
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Developer Signature & Instagram Credit */
+    .dev-credit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .dev-credit-pill:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+      background: var(--surface-3);
+    }
+
+    .dev-credit-pill:active {
+      transform: scale(0.97);
+    }
+
+    .dev-credit-pill svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .dev-credit-pill strong {
+      color: var(--text-primary);
+      font-weight: 800;
+    }
+
+    .modal-credit {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .modal-credit a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--accent);
+      font-weight: 800;
+      text-decoration: none;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.14s ease;
+    }
+
+    .modal-credit a:hover {
+      border-color: var(--accent);
+      background: var(--surface-3);
+    }
+
+    .modal-credit a:active {
+      transform: scale(0.97);
+    }
+
+    .app-credit-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      line-height: 1.2;
+      padding: 1px 4px 0;
+    }
+
+    .app-credit-bar a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .app-credit-bar a:hover {
+      color: var(--accent);
+    }
+
+    .app-credit-bar strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .app-credit-bar .ig-handle {
+      direction: ltr;
+      unicode-bidi: embed;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Compact Mobile Portrait Adjustments */
+    @media (max-width: 520px) {
+      .app-shell {
+        padding: max(6px, env(safe-area-inset-top)) 6px max(6px, env(safe-area-inset-bottom)) 6px;
+        gap: 6px;
+      }
+
+      .top-bar {
+        padding: 6px 10px;
+      }
+
+      .scoreboard {
+        padding: 5px 8px;
+      }
+
+      .player-name-row {
+        font-size: 0.76rem;
+      }
+
+      .checker-avatar {
+        width: 22px;
+        height: 22px;
+      }
+
+      .board-frame {
+        padding: 15px 5px 15px 6px;
+        gap: 4px;
+        border-radius: 14px;
+      }
+
+      .point-number {
+        font-size: 0.5rem;
+      }
+
+      .point.top-point .point-number {
+        top: -13px;
+      }
+
+      .point.bottom-point .point-number {
+        bottom: -13px;
+      }
+
+      .bottom-dock {
+        padding: 7px 8px;
+        gap: 5px;
+      }
+
+      .dock-btn .btn-label {
+        display: none;
+      }
+
+      .dock-btn {
+        padding: 9px 11px;
+      }
+
+      .roll-btn {
+        padding: 9px 16px;
+        font-size: 0.82rem;
+      }
+
+      .die {
+        width: 32px;
+        height: 32px;
+        padding: 4px;
+      }
+
+      .die-pip {
+        width: 4.5px;
+        height: 4.5px;
+      }
+
+      .dev-credit-pill .credit-prefix {
+        display: none;
+      }
+
+      .app-credit-bar {
+        font-size: 0.63rem;
+      }
+    }
+
+    /* Mobile Landscape Layout */
+    @media (max-height: 520px) and (orientation: landscape) {
+      .app-shell {
+        display: grid;
+        grid-template-columns: 205px 1fr;
+        grid-template-rows: auto auto 1fr auto;
+        gap: 5px;
+      }
+
+      .top-bar {
+        grid-column: 1;
+        grid-row: 1;
+        padding: 6px 8px;
+      }
+
+      .brand-name {
+        font-size: 0.8rem;
+      }
+
+      .scoreboard {
+        grid-column: 1;
+        grid-row: 2;
+        grid-template-columns: 1fr;
+        gap: 4px;
+        padding: 6px 8px;
+      }
+
+      .player-card.opponent {
+        justify-self: stretch;
+        flex-direction: row;
+        text-align: right;
+      }
+
+      .player-card.opponent .player-name-row {
+        flex-direction: row;
+      }
+
+      .score-center {
+        border-inline: none;
+        border-block: 1px solid var(--border-subtle);
+        padding: 3px 0;
+        flex-direction: row;
+        gap: 8px;
+      }
+
+      .bottom-dock {
+        grid-column: 1;
+        grid-row: 3;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 8px;
+      }
+
+      .dock-side,
+      .dock-side.end {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .board-stage {
+        grid-column: 2;
+        grid-row: 1 / 5;
+      }
+
+      .app-credit-bar {
+        grid-column: 1;
+        grid-row: 4;
+        font-size: 0.6rem;
+      }
+
+      .dev-credit-pill {
+        display: none;
+      }
+
+      .board-frame {
+        height: 100%;
+        width: 100%;
+        padding: 15px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+            <path d="M12 3v18"></path>
+            <path d="M7.5 3L6 10l-1.5-7"></path>
+            <path d="M19.5 21L18 14l-1.5 7"></path>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <span class="brand-name">تخته نرد مدرن</span>
+          <div class="match-meta-pill">
+            <span id="metaModeLabel">سه‌گانه</span>
+            <span class="meta-dot"></span>
+            <span id="metaLevelLabel">سطح تاکتیکی</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a class="dev-credit-pill" href="https://www.instagram.com/aldehyde_fragrance/" target="_blank" rel="noopener noreferrer" title="برنامه‌نویسی شده توسط احسان ابافت | @aldehyde_fragrance">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span><span class="credit-prefix">برنامه‌نویسی شده توسط </span><strong>احسان ابافت</strong></span>
+        </a>
+        <button class="icon-btn" id="btnTheme" title="تغییر پوسته" aria-label="تغییر پوسته">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <button class="icon-btn active" id="btnSound" title="صدا" aria-label="صدا">
+          <svg id="iconSoundOn" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" style="display:none" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btnSettings" title="تنظیمات و بازی جدید" aria-label="تنظیمات">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scoreboard -->
+    <section class="scoreboard" aria-label="وضعیت امتیازات">
+      <div class="player-card" id="cardWhite">
+        <div class="checker-avatar white"></div>
+        <div class="player-info">
+          <div class="player-name-row">
+            <span>شما (سفید)</span>
+          </div>
+          <span class="pip-label" id="pipWhite">۱۶۷ پیپ</span>
+        </div>
+      </div>
+
+      <div class="score-center">
+        <div class="score-digits">
+          <span id="scoreWhite">۰</span>
+          <span class="score-divider">:</span>
+          <span id="scoreBlack">۰</span>
+        </div>
+        <div class="score-pips-row" id="scoreDotsWrap">
+          <div class="score-dots" id="dotsWhite"></div>
+          <div class="score-dots" id="dotsBlack"></div>
+        </div>
+      </div>
+
+      <div class="player-card opponent" id="cardBlack">
+        <div class="checker-avatar black"></div>
+        <div class="player-info">
+          <div class="player-name-row">
+            <span id="aiTitleLabel">هوش مصنوعی</span>
+          </div>
+          <span class="pip-label" id="pipBlack">۱۶۷ پیپ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Board -->
+    <main class="board-stage">
+      <div class="board-frame" id="boardFrame">
+        <!-- Left Half: Top 13..18, Bottom 12..7 -->
+        <div class="board-half" id="leftHalf">
+          <div class="points-row" id="topLeftRow"></div>
+          <div class="board-mid-lane"></div>
+          <div class="points-row" id="bottomLeftRow"></div>
+        </div>
+
+        <!-- Center Bar -->
+        <div class="bar-column">
+          <div class="bar-slot" id="barWhiteSlot" title="مهره‌های خورده شما"></div>
+          <div class="bar-hinge-mark"></div>
+          <div class="bar-slot" id="barBlackSlot" title="مهره‌های خورده حریف"></div>
+        </div>
+
+        <!-- Right Half (Home Boards): Top 19..24, Bottom 6..1 -->
+        <div class="board-half" id="rightHalf">
+          <div class="points-row" id="topRightRow"></div>
+          <div class="board-mid-lane"></div>
+          <div class="points-row" id="bottomRightRow"></div>
+        </div>
+
+        <!-- Bear-off Tray -->
+        <div class="off-tray">
+          <div class="off-slot top-off" id="offBlackSlot" title="خروج مهره‌های سیاه">
+            <span class="off-count" id="offBlackCount">۰</span>
+            <div class="off-chips" id="offBlackChips"></div>
+          </div>
+          <div class="off-slot bottom-off" id="offWhiteSlot" title="خروج مهره‌های سفید">
+            <div class="off-chips" id="offWhiteChips"></div>
+            <span class="off-count" id="offWhiteCount">۰</span>
+          </div>
+        </div>
+
+        <div class="board-toast" id="boardToast" role="status" aria-live="polite"></div>
+      </div>
+    </main>
+
+    <!-- Bottom Controls Dock -->
+    <footer class="bottom-dock">
+      <div class="dock-side">
+        <button class="dock-btn" id="btnUndo" disabled title="واگرد حرکت (Z)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7v6h6"></path>
+            <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path>
+          </svg>
+          <span class="btn-label">واگرد</span>
+        </button>
+        <button class="dock-btn" id="btnHint" disabled title="پیشنهاد بهترین حرکت (H)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18h6"></path>
+            <path d="M10 22h4"></path>
+            <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V18h6v-1.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"></path>
+          </svg>
+          <span class="btn-label">راهنما</span>
+        </button>
+      </div>
+
+      <div class="dock-center">
+        <button class="roll-btn" id="btnRoll">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+            <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"></circle>
+            <circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"></circle>
+            <circle cx="12" cy="12" r="1.2" fill="currentColor"></circle>
+          </svg>
+          <span id="rollBtnText">پرتاب تاس</span>
+        </button>
+        <div class="dice-tray" id="diceTray" style="display:none" title="تاس‌های نوبت جاری"></div>
+      </div>
+
+      <div class="dock-side end">
+        <span class="status-text" id="turnStatusText">آماده شروع</span>
+      </div>
+    </footer>
+
+    <!-- Developer Credit Bar -->
+    <div class="app-credit-bar">
+      <a href="https://www.instagram.com/aldehyde_fragrance/" target="_blank" rel="noopener noreferrer">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span>برنامه‌نویسی شده توسط <strong>احسان ابافت</strong></span>
+        <span>•</span>
+        <span class="ig-handle">@aldehyde_fragrance</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Setup / Settings Modal -->
+  <div class="modal-backdrop open" id="setupModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">تنظیمات مسابقه تخته نرد</h2>
+          <p class="modal-subtitle">حالت بازی و سطح هوش مصنوعی را انتخاب کنید</p>
+        </div>
+        <button class="icon-btn" id="btnCloseSetup" style="display:none" aria-label="بستن">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">نوع مسابقه</span>
+        <div class="segmented-grid cols-2" id="modeOptions">
+          <button type="button" class="seg-option" data-mode="single">
+            <span class="seg-title">یگانه</span>
+            <span class="seg-desc">تک‌بازی (۱ دست سریع)</span>
+          </button>
+          <button type="button" class="seg-option selected" data-mode="triple">
+            <span class="seg-title">سه‌گانه</span>
+            <span class="seg-desc">مچ ۳ امتیازی (با مارس)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">سطح هوش مصنوعی</span>
+        <div class="segmented-grid cols-3" id="levelOptions">
+          <button type="button" class="seg-option" data-level="easy">
+            <span class="seg-title">مبتدی</span>
+            <span class="seg-desc">ملایم و آموزشی</span>
+          </button>
+          <button type="button" class="seg-option selected" data-level="medium">
+            <span class="seg-title">تاکتیکی</span>
+            <span class="seg-desc">متعادل و دقیق</span>
+          </button>
+          <button type="button" class="seg-option" data-level="hard">
+            <span class="seg-title">استاد</span>
+            <span class="seg-desc">تحلیل ۳۶ احتمال</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">پوسته طراحی</span>
+        <div class="segmented-grid cols-3" id="themeOptions">
+          <button type="button" class="seg-option selected" data-theme-opt="obsidian">
+            <span class="seg-title">ابسیدین</span>
+            <span class="seg-desc">مدرن تیره</span>
+          </button>
+          <button type="button" class="seg-option" data-theme-opt="monochrome">
+            <span class="seg-title">مونوکروم</span>
+            <span class="seg-desc">مینیمال سیاه‌وسفید</span>
+          </button>
+          <button type="button" class="seg-option" data-theme-opt="walnut">
+            <span class="seg-title">چوب گردو</span>
+            <span class="seg-desc">گرم و اصیل</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="toggle-row" id="autoRollToggle">
+        <div class="toggle-text">
+          <span class="seg-title">پرتاب خودکار تاس من</span>
+          <span class="seg-desc">در شروع نوبت شما تاس به‌صورت خودکار ریخته شود</span>
+        </div>
+        <div class="toggle-switch"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="primary-cta" id="btnStartNewMatch">شروع مسابقه جدید</button>
+        <button type="button" class="secondary-cta" id="btnResumeMatch" style="display:none">ادامه بازی فعلی</button>
+      </div>
+
+      <div class="modal-credit">
+        <span>برنامه‌نویسی شده توسط</span>
+        <a href="https://www.instagram.com/aldehyde_fragrance/" target="_blank" rel="noopener noreferrer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>احسان ابافت (@aldehyde_fragrance)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Round / Match Result Modal -->
+  <div class="modal-backdrop" id="resultModal">
+    <div class="modal-card">
+      <div class="result-hero">
+        <div class="result-badge" id="resBadge">برد عادی (+۱ امتیاز)</div>
+        <h2 class="modal-title" id="resTitle" style="font-size:1.35rem">تبریک! شما برنده شدید</h2>
+        <p class="modal-subtitle" id="resSubtitle" style="margin-top:6px"></p>
+      </div>
+
+      <div class="result-score-box">
+        <div class="stat-tile">
+          <div class="stat-val" id="resScoreSummary">۱ - ۰</div>
+          <div class="stat-lbl">نتیجه مسابقه</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-val" id="resTurnsCount">۲۴</div>
+          <div class="stat-lbl">تعداد نوبت‌ها</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-val" id="resHitsCount">۳</div>
+          <div class="stat-lbl">مهره‌های زده‌شده</div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="primary-cta" id="btnResultPrimary">بازی دوباره</button>
+        <button type="button" class="secondary-cta" id="btnResultSettings">تغییر تنظیمات و سطح بازی</button>
+      </div>
+
+      <div class="modal-credit">
+        <span>برنامه‌نویسی شده توسط</span>
+        <a href="https://www.instagram.com/aldehyde_fragrance/" target="_blank" rel="noopener noreferrer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>احسان ابافت (@aldehyde_fragrance)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    /**
+     * Modern Persian Backgammon (ES6+)
+     * Complete legal move engine, maximal-dice & higher-die rules,
+     * 3-tier AI (including 36-roll probabilistic Grandmaster evaluator),
+     * Single (یگانه) & 3-Point Match (سه‌گانه) modes, FLIP animations & Web Audio.
+     */
+
+    const PERSIAN_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+    const toFa = (val) => String(val).replace(/\d/g, (d) => PERSIAN_DIGITS[Number(d)]);
+
+    const THEMES = ['obsidian', 'monochrome', 'walnut'];
+    const LEVEL_LABELS = {
+      easy: 'سطح مبتدی',
+      medium: 'سطح تاکتیکی',
+      hard: 'سطح استاد',
+    };
+    const MODE_LABELS = {
+      single: 'یگانه',
+      triple: 'سه‌گانه',
+    };
+
+    // 3x3 grid indices (0..8) for standard die faces 1..6
+    const DIE_PIP_MAP = {
+      1: [4],
+      2: [2, 6],
+      3: [2, 4, 6],
+      4: [0, 2, 6, 8],
+      5: [0, 2, 4, 6, 8],
+      6: [0, 2, 3, 5, 6, 8],
+    };
+
+    /* ==========================================================================
+       Procedural Sound Synthesizer (Web Audio API — zero external assets)
+       ========================================================================== */
+    class SoundFX {
+      constructor() {
+        this.enabled = true;
+        this.ctx = null;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+
+      playRoll() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [0, 0.055, 0.11, 0.17].forEach((offset, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220 + idx * 55 + Math.random() * 40, now + offset);
+          osc.frequency.exponentialRampToValueAtTime(95, now + offset + 0.045);
+          gain.gain.setValueAtTime(0.11, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.045);
+          osc.connect(gain).connect(this.ctx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.05);
+        });
+      }
+
+      playMove(isHit = false) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = isHit ? 'sawtooth' : 'sine';
+        osc.frequency.setValueAtTime(isHit ? 165 : 340, now);
+        osc.frequency.exponentialRampToValueAtTime(isHit ? 58 : 130, now + (isHit ? 0.12 : 0.065));
+        gain.gain.setValueAtTime(isHit ? 0.16 : 0.13, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + (isHit ? 0.13 : 0.07));
+        osc.connect(gain).connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + (isHit ? 0.14 : 0.075));
+      }
+
+      playSelect() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+        osc.connect(gain).connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.04);
+      }
+
+      playWin(isPlayerWin = true) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const notes = isPlayerWin ? [440, 554.37, 659.25, 880] : [330, 293.66, 246.94];
+        notes.forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+          gain.gain.setValueAtTime(0.12, now + idx * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.28);
+          osc.connect(gain).connect(this.ctx.destination);
+          osc.start(now + idx * 0.09);
+          osc.stop(now + idx * 0.09 + 0.3);
+        });
+      }
+    }
+
+    /* ==========================================================================
+       Backgammon Core Rules Engine
+       Points 0..23:
+       - White (>0) moves 23 -> 0, bears off past 0. Home: 0..5. Bar entry: 23..18.
+       - Black (<0) moves 0 -> 23, bears off past 23. Home: 18..23. Bar entry: 0..5.
+       ========================================================================== */
+    class BackgammonRules {
+      static createInitialState() {
+        const points = new Array(24).fill(0);
+        // White checkers (+15)
+        points[23] = 2;
+        points[12] = 5;
+        points[7] = 3;
+        points[5] = 5;
+        // Black checkers (-15)
+        points[0] = -2;
+        points[11] = -5;
+        points[16] = -3;
+        points[18] = -5;
+
+        return {
+          points,
+          bar: { white: 0, black: 0 },
+          off: { white: 0, black: 0 },
+        };
+      }
+
+      static cloneState(state) {
+        return {
+          points: state.points.slice(),
+          bar: { white: state.bar.white, black: state.bar.black },
+          off: { white: state.off.white, black: state.off.black },
+        };
+      }
+
+      static hashState(state) {
+        return `${state.points.join(',')}|${state.bar.white},${state.bar.black}|${state.off.white},${state.off.black}`;
+      }
+
+      static mirrorState(state) {
+        const points = new Array(24);
+        for (let i = 0; i < 24; i++) {
+          points[i] = -state.points[23 - i];
+        }
+        return {
+          points,
+          bar: { white: state.bar.black, black: state.bar.white },
+          off: { white: state.off.black, black: state.off.white },
+        };
+      }
+
+      static computePips(state) {
+        let white = state.bar.white * 25;
+        let black = state.bar.black * 25;
+        for (let i = 0; i < 24; i++) {
+          const val = state.points[i];
+          if (val > 0) white += val * (i + 1);
+          else if (val < 0) black += (-val) * (24 - i);
+        }
+        return { white, black };
+      }
+
+      static isBlocked(state, color, idx) {
+        return color === 'white' ? state.points[idx] <= -2 : state.points[idx] >= 2;
+      }
+
+      static canBearOff(state, color) {
+        if (state.bar[color] > 0) return false;
+        if (color === 'white') {
+          for (let i = 6; i < 24; i++) {
+            if (state.points[i] > 0) return false;
+          }
+          return true;
+        } else {
+          for (let i = 0; i < 18; i++) {
+            if (state.points[i] < 0) return false;
+          }
+          return true;
+        }
+      }
+
+      static getSingleDieMoves(state, color, die) {
+        const moves = [];
+        if (state.off[color] >= 15) return moves;
+
+        // 1. Mandatory entry from Bar
+        if (state.bar[color] > 0) {
+          const to = color === 'white' ? 24 - die : die - 1;
+          if (!this.isBlocked(state, color, to)) {
+            const hit = color === 'white' ? state.points[to] === -1 : state.points[to] === 1;
+            moves.push({ from: 'bar', to, die, hit });
+          }
+          return moves;
+        }
+
+        const bearOffAllowed = this.canBearOff(state, color);
+
+        if (color === 'white') {
+          for (let i = 23; i >= 0; i--) {
+            if (state.points[i] <= 0) continue;
+            const next = i - die;
+            if (next >= 0) {
+              if (!this.isBlocked(state, 'white', next)) {
+                moves.push({
+                  from: i,
+                  to: next,
+                  die,
+                  hit: state.points[next] === -1,
+                });
+              }
+            } else if (bearOffAllowed) {
+              if (next === -1) {
+                moves.push({ from: i, to: 'off', die, hit: false });
+              } else {
+                let hasHigher = false;
+                for (let j = i + 1; j <= 5; j++) {
+                  if (state.points[j] > 0) {
+                    hasHigher = true;
+                    break;
+                  }
+                }
+                if (!hasHigher) {
+                  moves.push({ from: i, to: 'off', die, hit: false });
+                }
+              }
+            }
+          }
+        } else {
+          for (let i = 0; i < 24; i++) {
+            if (state.points[i] >= 0) continue;
+            const next = i + die;
+            if (next <= 23) {
+              if (!this.isBlocked(state, 'black', next)) {
+                moves.push({
+                  from: i,
+                  to: next,
+                  die,
+                  hit: state.points[next] === 1,
+                });
+              }
+            } else if (bearOffAllowed) {
+              if (next === 24) {
+                moves.push({ from: i, to: 'off', die, hit: false });
+              } else {
+                let hasHigher = false;
+                for (let j = 18; j < i; j++) {
+                  if (state.points[j] < 0) {
+                    hasHigher = true;
+                    break;
+                  }
+                }
+                if (!hasHigher) {
+                  moves.push({ from: i, to: 'off', die, hit: false });
+                }
+              }
+            }
+          }
+        }
+
+        return moves;
+      }
+
+      static applyMove(state, color, move) {
+        const next = this.cloneState(state);
+        const sign = color === 'white' ? 1 : -1;
+        const oppColor = color === 'white' ? 'black' : 'white';
+
+        if (move.from === 'bar') {
+          next.bar[color] -= 1;
+        } else {
+          next.points[move.from] -= sign;
+        }
+
+        if (move.to === 'off') {
+          next.off[color] += 1;
+        } else {
+          if (move.hit) {
+            next.points[move.to] = sign;
+            next.bar[oppColor] += 1;
+          } else {
+            next.points[move.to] += sign;
+          }
+        }
+
+        return next;
+      }
+
+      /**
+       * Generates all legal full-turn sequences adhering strictly to:
+       * 1) Maximum number of dice must be used (or bearing off all 15 checkers).
+       * 2) If only 1 of 2 unequal dice can be used, the higher die MUST be used.
+       */
+      static generateLegalTurns(rootState, color, remainingDice) {
+        if (!remainingDice.length || rootState.off[color] >= 15) {
+          return [];
+        }
+
+        const rawTurns = [];
+        const visitedLeafPaths = new Set();
+
+        const dfs = (state, diceLeft, steps) => {
+          if (state.off[color] >= 15 || diceLeft.length === 0) {
+            rawTurns.push({ steps, endState: state, wins: state.off[color] >= 15 });
+            return;
+          }
+
+          const triedDice = new Set();
+          let movedAny = false;
+
+          for (let idx = 0; idx < diceLeft.length; idx++) {
+            const die = diceLeft[idx];
+            if (triedDice.has(die)) continue;
+            triedDice.add(die);
+
+            const singleMoves = this.getSingleDieMoves(state, color, die);
+            if (!singleMoves.length) continue;
+
+            const nextDice = diceLeft.slice(0, idx).concat(diceLeft.slice(idx + 1));
+
+            for (const mv of singleMoves) {
+              movedAny = true;
+              const nextState = this.applyMove(state, color, mv);
+              // Deduplicate identical intermediate board + remaining dice + path signature for doubles speed
+              const visitKey = `${this.hashState(nextState)}|${nextDice.join(',')}|${steps.length + 1}|${mv.from}>${mv.to}`;
+              if (diceLeft.length >= 3 && visitedLeafPaths.has(visitKey)) continue;
+              if (diceLeft.length >= 3) visitedLeafPaths.add(visitKey);
+
+              dfs(nextState, nextDice, [...steps, mv]);
+            }
+          }
+
+          if (!movedAny && steps.length > 0) {
+            rawTurns.push({ steps, endState: state, wins: false });
+          }
+        };
+
+        dfs(rootState, remainingDice, []);
+        if (!rawTurns.length) return [];
+
+        const hasWin = rawTurns.some((t) => t.wins);
+        const maxLen = Math.max(...rawTurns.map((t) => t.steps.length));
+
+        let filtered = rawTurns.filter((t) => t.wins || t.steps.length === maxLen);
+
+        // Enforce Higher-Die rule when only 1 die can be played from two unequal dice
+        if (
+          !hasWin &&
+          maxLen === 1 &&
+          remainingDice.length === 2 &&
+          remainingDice[0] !== remainingDice[1]
+        ) {
+          const highestPlayable = Math.max(...filtered.map((t) => t.steps[0].die));
+          filtered = filtered.filter((t) => t.steps[0].die === highestPlayable);
+        }
+
+        return filtered;
+      }
+
+      /**
+       * Evaluates round outcome when winner.off === 15
+       * Returns { points: 1|2|3, type: 'normal'|'mars'|'backgammon', label }
+       */
+      static evaluateWinType(state, winnerColor) {
+        const loserColor = winnerColor === 'white' ? 'black' : 'white';
+        if (state.off[loserColor] > 0) {
+          return { points: 1, type: 'normal', label: 'برد عادی' };
+        }
+
+        // Check Backgammon (سیاه‌مارس): loser has 0 off AND checker on bar or in winner's home
+        let inWinnerHome = false;
+        if (winnerColor === 'white') {
+          for (let i = 0; i <= 5; i++) {
+            if (state.points[i] < 0) inWinnerHome = true;
+          }
+        } else {
+          for (let i = 18; i <= 23; i++) {
+            if (state.points[i] > 0) inWinnerHome = true;
+          }
+        }
+
+        if (state.bar[loserColor] > 0 || inWinnerHome) {
+          return { points: 3, type: 'backgammon', label: 'سیاه‌مارس' };
+        }
+
+        return { points: 2, type: 'mars', label: 'مارس' };
+      }
+    }
+
+    /* ==========================================================================
+       Multi-Level AI Engine (Easy, Tactical, Grandmaster 36-Roll Evaluator)
+       Evaluates from Black's perspective (mirrorState used for White hints!)
+       ========================================================================== */
+    class BackgammonAI {
+      static chooseBestTurn(state, color, remainingDice, level = 'medium') {
+        const turns = BackgammonRules.generateLegalTurns(state, color, remainingDice);
+        if (!turns.length) return null;
+        if (turns.length === 1) return turns[0];
+
+        // Deduplicate end states while preferring hitting / clean step order
+        const byEndHash = new Map();
+        for (const turn of turns) {
+          const key = BackgammonRules.hashState(turn.endState);
+          const hitsInTurn = turn.steps.reduce((acc, s) => acc + (s.hit ? 1 : 0), 0);
+          const existing = byEndHash.get(key);
+          if (!existing || hitsInTurn > existing.hitsInTurn) {
+            byEndHash.set(key, { turn, hitsInTurn });
+          }
+        }
+
+        let bestTurn = null;
+        let bestScore = -Infinity;
+
+        for (const { turn } of byEndHash.values()) {
+          const evalState =
+            color === 'black'
+              ? turn.endState
+              : BackgammonRules.mirrorState(turn.endState);
+
+          let score = 0;
+          if (level === 'easy') {
+            score = this.evaluateEasy(evalState);
+          } else if (level === 'medium') {
+            score = this.evaluateMedium(evalState);
+          } else {
+            score = this.evaluateGrandmaster(evalState);
+          }
+
+          if (score > bestScore) {
+            bestScore = score;
+            bestTurn = turn;
+          }
+        }
+
+        return bestTurn;
+      }
+
+      static isPureRace(state) {
+        if (state.bar.white > 0 || state.bar.black > 0) return false;
+        let highestWhite = -1;
+        let lowestBlack = 24;
+        for (let i = 0; i < 24; i++) {
+          if (state.points[i] > 0) highestWhite = i;
+          if (state.points[i] < 0 && lowestBlack === 24) lowestBlack = i;
+        }
+        return lowestBlack > highestWhite;
+      }
+
+      static evaluateEasy(state) {
+        if (state.off.black >= 15) return 50000;
+        const pips = BackgammonRules.computePips(state);
+        let score = (pips.white - pips.black) * 0.8;
+        score += state.off.black * 14;
+        score += state.bar.white * 18;
+        // Forgiving noise so beginners can capitalize on AI mistakes
+        score += (Math.random() - 0.5) * 52;
+        return score;
+      }
+
+      static evaluateMedium(state) {
+        if (state.off.black >= 15) return 100000;
+        const pips = BackgammonRules.computePips(state);
+        let score = (pips.white - pips.black) * 1.05;
+        score += state.off.black * 16 - state.off.white * 16;
+        score += state.bar.white * 30 - state.bar.black * 32;
+
+        const pureRace = this.isPureRace(state);
+        for (let i = 0; i < 24; i++) {
+          const cnt = state.points[i];
+          if (cnt <= -2) {
+            score += i >= 17 && i <= 21 ? 9 : 5;
+          } else if (cnt === -1 && !pureRace) {
+            // Direct 1..6 threat check
+            let directDanger = false;
+            for (let d = 1; d <= 6; d++) {
+              if (i + d <= 23 && state.points[i + d] > 0) directDanger = true;
+              if (state.bar.white > 0 && 24 - d === i) directDanger = true;
+            }
+            score -= directDanger ? 14 + i * 0.8 : 4;
+          }
+        }
+
+        score += (Math.random() - 0.5) * 7;
+        return score;
+      }
+
+      static evaluateGrandmaster(state) {
+        if (state.off.black >= 15) return 100000;
+
+        const pips = BackgammonRules.computePips(state);
+        const pureRace = this.isPureRace(state);
+
+        // Pure Race Endgame Strategy
+        if (pureRace) {
+          let raceScore = (pips.white - pips.black) * 3.2 + state.off.black * 22;
+          for (let i = 0; i < 24; i++) {
+            const c = -state.points[i];
+            if (c <= 0) continue;
+            if (i >= 18) raceScore += c * 4.5; // Reward crossovers into home board
+            // Penalize candlestick wastage on 1-point and 2-point
+            if (i === 23 && c > 2) raceScore -= (c - 2) * 4.2;
+            if (i === 22 && c > 3) raceScore -= (c - 3) * 2.5;
+          }
+          return raceScore;
+        }
+
+        // Contact Strategy
+        let blackHomeMade = 0;
+        let whiteHomeMade = 0;
+        for (let i = 18; i <= 23; i++) if (state.points[i] <= -2) blackHomeMade++;
+        for (let i = 0; i <= 5; i++) if (state.points[i] >= 2) whiteHomeMade++;
+
+        let score = (pips.white - pips.black) * 1.12;
+        score += state.off.black * 17 - state.off.white * 17;
+        score += state.bar.white * (28 + blackHomeMade * 7.5);
+        score -= state.bar.black * (30 + whiteHomeMade * 7.5);
+
+        // Positional Point Values & Primes
+        const pointValue = [
+          6, 7, 9, 13, 14, 10, // Anchors in White's home (idx 3, 4 = golden anchors)
+          6, 6, 7, 7, 8, 8,
+          7, 8, 9, 10, 11, 12.5, // Outer & Bar point (idx 17)
+          13.5, 15, 13, 10, 6.5, 2.5, // Black's Home board (idx 19 = 5-pt, idx 18 = 6-pt)
+        ];
+
+        let highestWhiteIdx = state.bar.white > 0 ? 24 : -1;
+        for (let i = 23; i >= 0; i--) {
+          if (state.points[i] > 0) {
+            highestWhiteIdx = i;
+            break;
+          }
+        }
+
+        let consecutiveMade = 0;
+        for (let i = 0; i < 24; i++) {
+          const cnt = -state.points[i];
+          if (cnt >= 2) {
+            score += pointValue[i];
+            // Penalize excessive stacking (>4 checkers on one point)
+            if (cnt > 4) score -= (cnt - 4) * 3.2;
+
+            consecutiveMade++;
+            if (consecutiveMade >= 2) {
+              const trapBoost = i < highestWhiteIdx ? 1.38 : 0.85;
+              const primeBonus = [0, 0, 5, 13, 24, 38, 55][Math.min(consecutiveMade, 6)];
+              score += primeBonus * trapBoost;
+            }
+          } else {
+            consecutiveMade = 0;
+          }
+
+          // Straggler penalty in White's home board if unanchored
+          if (cnt === 1 && i <= 2 && whiteHomeMade >= 3) {
+            score -= 8 + whiteHomeMade * 2.5;
+          }
+        }
+
+        // Exact 36-Roll Opponent Hit Probability on Every Black Blot
+        for (let b = 0; b < 24; b++) {
+          if (state.points[b] !== -1) continue;
+          const hitsOutOf36 = this.countWhiteHitRolls(state, b);
+          if (hitsOutOf36 === 0) {
+            score -= 1.8; // Unthreatened spare blot still slightly less flexible than made point
+          } else {
+            const hitProb = hitsOutOf36 / 36;
+            const lossCost = 16 + (b + 1) * 1.45 + whiteHomeMade * 5.2;
+            score -= hitProb * lossCost;
+          }
+        }
+
+        return score;
+      }
+
+      /**
+       * Counts how many of the 36 possible dice rolls (d1, d2) allow White to hit Black's blot at index `b`
+       */
+      static countWhiteHitRolls(state, b) {
+        let hitRolls = 0;
+        const barW = state.bar.white;
+
+        for (let d1 = 1; d1 <= 6; d1++) {
+          for (let d2 = d1; d2 <= 6; d2++) {
+            const weight = d1 === d2 ? 1 : 2;
+            if (this.canWhiteHitWithRoll(state, b, d1, d2, barW)) {
+              hitRolls += weight;
+            }
+          }
+        }
+        return hitRolls;
+      }
+
+      static canWhiteHitWithRoll(state, b, d1, d2, barW) {
+        const pts = state.points;
+        if (barW >= 2) {
+          return (24 - d1 === b || 24 - d2 === b);
+        }
+
+        if (barW === 1) {
+          const e1 = 24 - d1;
+          const e2 = 24 - d2;
+          if (e1 === b || e2 === b) return true;
+          if (pts[e1] > -2 && e1 - d2 === b) return true;
+          if (pts[e2] > -2 && e2 - d1 === b) return true;
+          if (d1 === d2 && pts[e1] > -2) {
+            if (e1 - d1 === b) return true;
+            if (e1 - d1 >= 0 && pts[e1 - d1] > -2 && e1 - 2 * d1 === b) return true;
+            if (e1 - 2 * d1 >= 0 && pts[e1 - d1] > -2 && pts[e1 - 2 * d1] > -2 && e1 - 3 * d1 === b) return true;
+          }
+          return false;
+        }
+
+        // Direct 1-die hit
+        if (b + d1 <= 23 && pts[b + d1] > 0) return true;
+        if (b + d2 <= 23 && pts[b + d2] > 0) return true;
+
+        // Indirect 2-die combined hit
+        const sum = b + d1 + d2;
+        if (sum <= 23 && pts[sum] > 0) {
+          if (pts[b + d1] > -2 || pts[b + d2] > -2) return true;
+        }
+
+        // Doubles 3-step and 4-step reach
+        if (d1 === d2) {
+          const s3 = b + 3 * d1;
+          if (s3 <= 23 && pts[s3] > 0 && pts[b + d1] > -2 && pts[b + 2 * d1] > -2) {
+            return true;
+          }
+          const s4 = b + 4 * d1;
+          if (
+            s4 <= 23 &&
+            pts[s4] > 0 &&
+            pts[b + d1] > -2 &&
+            pts[b + 2 * d1] > -2 &&
+            pts[b + 3 * d1] > -2
+          ) {
+            return true;
+          }
+        }
+
+        return false;
+      }
+    }
+
+    /* ==========================================================================
+       UI & Match Controller
+       ========================================================================== */
+    class BackgammonApp {
+      constructor() {
+        this.sfx = new SoundFX();
+
+        this.settings = {
+          mode: 'triple', // 'single' | 'triple'
+          level: 'medium', // 'easy' | 'medium' | 'hard'
+          theme: 'obsidian',
+          autoRoll: false,
+        };
+
+        this.match = {
+          active: false,
+          scoreWhite: 0,
+          scoreBlack: 0,
+          targetScore: 3,
+          round: 1,
+          turnsCount: 0,
+          hitsCount: 0,
+        };
+
+        this.state = BackgammonRules.createInitialState();
+        this.turn = 'white'; // 'white' | 'black'
+        this.phase = 'idle'; // 'idle' | 'await_roll' | 'moving' | 'ai_thinking' | 'round_over'
+        this.diceRolled = []; // [{ value, used }]
+        this.turnHistory = []; // Stack of snapshots for Undo within current turn
+        this.legalTurnsCache = [];
+        this.selectedSource = null; // 'bar' | 0..23 | null
+        this.validDestinations = new Map(); // key ('off' | 0..23) -> { steps: Move[], label: string, hit: boolean }
+        this.hintMove = null; // { from, to }
+
+        this.pointElements = new Map();
+        this.toastTimer = null;
+
+        this.cacheDOM();
+        this.buildBoardDOM();
+        this.bindEvents();
+        this.renderAll();
+      }
+
+      cacheDOM() {
+        this.dom = {
+          metaModeLabel: document.getElementById('metaModeLabel'),
+          metaLevelLabel: document.getElementById('metaLevelLabel'),
+          aiTitleLabel: document.getElementById('aiTitleLabel'),
+          btnTheme: document.getElementById('btnTheme'),
+          btnSound: document.getElementById('btnSound'),
+          iconSoundOn: document.getElementById('iconSoundOn'),
+          iconSoundOff: document.getElementById('iconSoundOff'),
+          btnSettings: document.getElementById('btnSettings'),
+
+          cardWhite: document.getElementById('cardWhite'),
+          cardBlack: document.getElementById('cardBlack'),
+          pipWhite: document.getElementById('pipWhite'),
+          pipBlack: document.getElementById('pipBlack'),
+          scoreWhite: document.getElementById('scoreWhite'),
+          scoreBlack: document.getElementById('scoreBlack'),
+          scoreDotsWrap: document.getElementById('scoreDotsWrap'),
+          dotsWhite: document.getElementById('dotsWhite'),
+          dotsBlack: document.getElementById('dotsBlack'),
+
+          topLeftRow: document.getElementById('topLeftRow'),
+          bottomLeftRow: document.getElementById('bottomLeftRow'),
+          topRightRow: document.getElementById('topRightRow'),
+          bottomRightRow: document.getElementById('bottomRightRow'),
+
+          barWhiteSlot: document.getElementById('barWhiteSlot'),
+          barBlackSlot: document.getElementById('barBlackSlot'),
+          offWhiteSlot: document.getElementById('offWhiteSlot'),
+          offBlackSlot: document.getElementById('offBlackSlot'),
+          offWhiteChips: document.getElementById('offWhiteChips'),
+          offBlackChips: document.getElementById('offBlackChips'),
+          offWhiteCount: document.getElementById('offWhiteCount'),
+          offBlackCount: document.getElementById('offBlackCount'),
+          boardToast: document.getElementById('boardToast'),
+
+          btnUndo: document.getElementById('btnUndo'),
+          btnHint: document.getElementById('btnHint'),
+          btnRoll: document.getElementById('btnRoll'),
+          rollBtnText: document.getElementById('rollBtnText'),
+          diceTray: document.getElementById('diceTray'),
+          turnStatusText: document.getElementById('turnStatusText'),
+
+          setupModal: document.getElementById('setupModal'),
+          btnCloseSetup: document.getElementById('btnCloseSetup'),
+          modeOptions: document.getElementById('modeOptions'),
+          levelOptions: document.getElementById('levelOptions'),
+          themeOptions: document.getElementById('themeOptions'),
+          autoRollToggle: document.getElementById('autoRollToggle'),
+          btnStartNewMatch: document.getElementById('btnStartNewMatch'),
+          btnResumeMatch: document.getElementById('btnResumeMatch'),
+
+          resultModal: document.getElementById('resultModal'),
+          resBadge: document.getElementById('resBadge'),
+          resTitle: document.getElementById('resTitle'),
+          resSubtitle: document.getElementById('resSubtitle'),
+          resScoreSummary: document.getElementById('resScoreSummary'),
+          resTurnsCount: document.getElementById('resTurnsCount'),
+          resHitsCount: document.getElementById('resHitsCount'),
+          btnResultPrimary: document.getElementById('btnResultPrimary'),
+          btnResultSettings: document.getElementById('btnResultSettings'),
+        };
+      }
+
+      buildBoardDOM() {
+        // Top-Left: indices 12..17 (Points 13..18)
+        for (let idx = 12; idx <= 17; idx++) {
+          this.dom.topLeftRow.appendChild(this.createPointElement(idx, true));
+        }
+        // Top-Right: indices 18..23 (Points 19..24)
+        for (let idx = 18; idx <= 23; idx++) {
+          this.dom.topRightRow.appendChild(this.createPointElement(idx, true));
+        }
+        // Bottom-Left: indices 11..6 (Points 12..7)
+        for (let idx = 11; idx >= 6; idx--) {
+          this.dom.bottomLeftRow.appendChild(this.createPointElement(idx, false));
+        }
+        // Bottom-Right: indices 5..0 (Points 6..1)
+        for (let idx = 5; idx >= 0; idx--) {
+          this.dom.bottomRightRow.appendChild(this.createPointElement(idx, false));
+        }
+      }
+
+      createPointElement(idx, isTop) {
+        const el = document.createElement('div');
+        const parity = idx % 2 === 0 ? 'even' : 'odd';
+        el.className = `point ${isTop ? 'top-point' : 'bottom-point'} ${parity}`;
+        el.dataset.point = String(idx);
+
+        const numSpan = document.createElement('span');
+        numSpan.className = 'point-number';
+        numSpan.textContent = toFa(idx + 1);
+
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('class', 'point-svg');
+        svg.setAttribute('viewBox', '0 0 100 100');
+        svg.setAttribute('preserveAspectRatio', 'none');
+
+        const path = document.createElementNS(svgNS, 'path');
+        path.setAttribute('class', 'point-tri');
+        path.setAttribute(
+          'd',
+          isTop
+            ? 'M 3,0 L 97,0 L 53.5,93 Q 50,99 46.5,93 Z'
+            : 'M 3,100 L 97,100 L 53.5,7 Q 50,1 46.5,7 Z'
+        );
+        svg.appendChild(path);
+
+        const stack = document.createElement('div');
+        stack.className = 'checkers-stack';
+
+        el.append(numSpan, svg, stack);
+        el.addEventListener('click', () => this.handlePointTap(idx));
+
+        this.pointElements.set(idx, { root: el, stack });
+        return el;
+      }
+
+      bindEvents() {
+        // Header controls
+        this.dom.btnTheme.addEventListener('click', () => {
+          const nextIdx = (THEMES.indexOf(this.settings.theme) + 1) % THEMES.length;
+          this.applyTheme(THEMES[nextIdx]);
+        });
+
+        this.dom.btnSound.addEventListener('click', () => {
+          this.sfx.enabled = !this.sfx.enabled;
+          this.dom.btnSound.classList.toggle('active', this.sfx.enabled);
+          this.dom.iconSoundOn.style.display = this.sfx.enabled ? '' : 'none';
+          this.dom.iconSoundOff.style.display = this.sfx.enabled ? 'none' : '';
+        });
+
+        this.dom.btnSettings.addEventListener('click', () => this.openSetupModal());
+        this.dom.btnCloseSetup.addEventListener('click', () => this.closeSetupModal());
+        this.dom.btnResumeMatch.addEventListener('click', () => this.closeSetupModal());
+
+        // Segmented Setup Options
+        this.dom.modeOptions.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-mode]');
+          if (!btn) return;
+          this.settings.mode = btn.dataset.mode;
+          this.syncSetupSelections();
+        });
+
+        this.dom.levelOptions.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-level]');
+          if (!btn) return;
+          this.settings.level = btn.dataset.level;
+          this.syncSetupSelections();
+        });
+
+        this.dom.themeOptions.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-theme-opt]');
+          if (!btn) return;
+          this.applyTheme(btn.dataset.themeOpt);
+          this.syncSetupSelections();
+        });
+
+        this.dom.autoRollToggle.addEventListener('click', () => {
+          this.settings.autoRoll = !this.settings.autoRoll;
+          this.dom.autoRollToggle.classList.toggle('active', this.settings.autoRoll);
+        });
+
+        this.dom.btnStartNewMatch.addEventListener('click', () => {
+          this.closeSetupModal();
+          this.startNewMatch();
+        });
+
+        // Board Bar & Off Interactions
+        this.dom.barWhiteSlot.addEventListener('click', () => this.handleBarTap('white'));
+        this.dom.offWhiteSlot.addEventListener('click', () => this.handleOffTap('white'));
+
+        // Bottom Dock
+        this.dom.btnRoll.addEventListener('click', () => {
+          if (this.phase === 'await_roll' && this.turn === 'white') {
+            this.rollForTurn('white');
+          }
+        });
+
+        this.dom.diceTray.addEventListener('click', () => {
+          if (this.phase === 'await_roll' && this.turn === 'white') {
+            this.rollForTurn('white');
+          }
+        });
+
+        this.dom.btnUndo.addEventListener('click', () => this.undoLastStep());
+        this.dom.btnHint.addEventListener('click', () => this.showHint());
+
+        // Result Modal Actions
+        this.dom.btnResultPrimary.addEventListener('click', () => {
+          this.dom.resultModal.classList.remove('open');
+          if (this.isMatchFinished()) {
+            this.startNewMatch();
+          } else {
+            this.startNextRound();
+          }
+        });
+
+        this.dom.btnResultSettings.addEventListener('click', () => {
+          this.dom.resultModal.classList.remove('open');
+          this.openSetupModal();
+        });
+
+        // Desktop Keyboard Shortcuts
+        window.addEventListener('keydown', (e) => {
+          if (
+            this.dom.setupModal.classList.contains('open') ||
+            this.dom.resultModal.classList.contains('open')
+          ) {
+            return;
+          }
+          if (e.code === 'Space' && this.phase === 'await_roll' && this.turn === 'white') {
+            e.preventDefault();
+            this.rollForTurn('white');
+          } else if ((e.key === 'z' || e.key === 'Z') && !this.dom.btnUndo.disabled) {
+            this.undoLastStep();
+          } else if ((e.key === 'h' || e.key === 'H') && !this.dom.btnHint.disabled) {
+            this.showHint();
+          }
+        });
+      }
+
+      applyTheme(themeName) {
+        this.settings.theme = themeName;
+        document.documentElement.setAttribute('data-theme', themeName);
+        this.syncSetupSelections();
+      }
+
+      syncSetupSelections() {
+        this.dom.modeOptions.querySelectorAll('.seg-option').forEach((el) => {
+          el.classList.toggle('selected', el.dataset.mode === this.settings.mode);
+        });
+        this.dom.levelOptions.querySelectorAll('.seg-option').forEach((el) => {
+          el.classList.toggle('selected', el.dataset.level === this.settings.level);
+        });
+        this.dom.themeOptions.querySelectorAll('.seg-option').forEach((el) => {
+          el.classList.toggle('selected', el.dataset.themeOpt === this.settings.theme);
+        });
+        this.dom.autoRollToggle.classList.toggle('active', this.settings.autoRoll);
+      }
+
+      openSetupModal() {
+        this.syncSetupSelections();
+        const canResume = this.match.active && this.phase !== 'round_over';
+        this.dom.btnCloseSetup.style.display = canResume ? '' : 'none';
+        this.dom.btnResumeMatch.style.display = canResume ? '' : 'none';
+        this.dom.setupModal.classList.add('open');
+      }
+
+      closeSetupModal() {
+        this.dom.setupModal.classList.remove('open');
+      }
+
+      /* ========================================================================
+         Match & Round Lifecycle
+         ======================================================================== */
+      startNewMatch() {
+        this.match = {
+          active: true,
+          scoreWhite: 0,
+          scoreBlack: 0,
+          targetScore: this.settings.mode === 'single' ? 1 : 3,
+          round: 1,
+          turnsCount: 0,
+          hitsCount: 0,
+        };
+        this.initRound('white');
+      }
+
+      startNextRound() {
+        this.match.round += 1;
+        this.initRound('white');
+      }
+
+      initRound(startingColor = 'white') {
+        this.state = BackgammonRules.createInitialState();
+        this.turn = startingColor;
+        this.phase = 'await_roll';
+        this.diceRolled = [];
+        this.turnHistory = [];
+        this.legalTurnsCache = [];
+        this.clearSelection();
+        this.renderAll();
+
+        const roundBanner =
+          this.match.targetScore === 1
+            ? 'بازی یگانه آغاز شد — نوبت شماست'
+            : `دست ${toFa(this.match.round)} از مسابقه سه‌گانه`;
+        this.showToast(roundBanner, 1500);
+
+        if (this.turn === 'white' && this.settings.autoRoll) {
+          setTimeout(() => {
+            if (this.phase === 'await_roll' && this.turn === 'white') {
+              this.rollForTurn('white');
+            }
+          }, 420);
+        }
+      }
+
+      isMatchFinished() {
+        return (
+          this.match.scoreWhite >= this.match.targetScore ||
+          this.match.scoreBlack >= this.match.targetScore
+        );
+      }
+
+      getRemainingDiceValues() {
+        return this.diceRolled.filter((d) => !d.used).map((d) => d.value);
+      }
+
+      /* ========================================================================
+         Rolling & Turn Flow
+         ======================================================================== */
+      rollForTurn(color) {
+        if (this.phase === 'round_over') return;
+        this.sfx.playRoll();
+        this.clearSelection();
+        this.hintMove = null;
+        this.turnHistory = [];
+        this.match.turnsCount += 1;
+
+        const d1 = 1 + Math.floor(Math.random() * 6);
+        const d2 = 1 + Math.floor(Math.random() * 6);
+
+        if (d1 === d2) {
+          this.diceRolled = [
+            { value: d1, used: false },
+            { value: d1, used: false },
+            { value: d1, used: false },
+            { value: d1, used: false },
+          ];
+        } else {
+          this.diceRolled = [
+            { value: d1, used: false },
+            { value: d2, used: false },
+          ];
+        }
+
+        if (color === 'white') {
+          this.phase = 'moving';
+          this.recomputePlayerLegalMoves();
+          this.renderAll(true);
+
+          if (this.legalTurnsCache.length === 0) {
+            this.showToast('راه بسته است! حرکتی ندارید', 1550);
+            setTimeout(() => this.passTurnTo('black'), 1550);
+          } else if (this.state.bar.white > 0) {
+            // Auto-select bar when player has checkers on the bar for effortless mobile tap
+            this.selectSource('bar', false);
+            this.renderBoardHighlights();
+          }
+        } else {
+          this.phase = 'ai_thinking';
+          this.renderAll(true);
+          setTimeout(() => this.executeAITurn(), 620);
+        }
+      }
+
+      recomputePlayerLegalMoves() {
+        const remDice = this.getRemainingDiceValues();
+        this.legalTurnsCache = BackgammonRules.generateLegalTurns(this.state, 'white', remDice);
+      }
+
+      getMovableSourcesForWhite() {
+        const set = new Set();
+        for (const turn of this.legalTurnsCache) {
+          if (turn.steps.length > 0) {
+            set.add(turn.steps[0].from);
+          }
+        }
+        return set;
+      }
+
+      /* ========================================================================
+         Player Touch / Click Move Selection (Single + Combined Multi-Die Steps!)
+         ======================================================================== */
+      clearSelection() {
+        this.selectedSource = null;
+        this.validDestinations.clear();
+      }
+
+      selectSource(src, playAudio = true) {
+        this.selectedSource = src;
+        this.validDestinations.clear();
+        this.hintMove = null;
+        if (playAudio) this.sfx.playSelect();
+
+        // Collect all valid 1-step AND chained same-checker multi-step destinations!
+        for (const turn of this.legalTurnsCache) {
+          if (!turn.steps.length || turn.steps[0].from !== src) continue;
+
+          let expectedFrom = src;
+          const chainSteps = [];
+          let anyHit = false;
+
+          for (const step of turn.steps) {
+            if (step.from !== expectedFrom) break;
+            chainSteps.push(step);
+            if (step.hit) anyHit = true;
+
+            const destKey = step.to;
+            const existing = this.validDestinations.get(destKey);
+            // Prefer shorter chain if reaching same point, or hitting chain on tie
+            if (
+              !existing ||
+              chainSteps.length < existing.steps.length ||
+              (chainSteps.length === existing.steps.length && anyHit && !existing.hit)
+            ) {
+              const label = chainSteps.map((s) => toFa(s.die)).join('+');
+              this.validDestinations.set(destKey, {
+                steps: chainSteps.slice(),
+                label,
+                hit: step.hit,
+              });
+            }
+
+            if (step.to === 'off') break;
+            expectedFrom = step.to;
+          }
+        }
+      }
+
+      handleBarTap(color) {
+        if (color !== 'white' || this.phase !== 'moving' || this.turn !== 'white') return;
+        const movable = this.getMovableSourcesForWhite();
+        if (!movable.has('bar')) return;
+
+        if (this.selectedSource === 'bar') {
+          this.clearSelection();
+        } else {
+          this.selectSource('bar');
+        }
+        this.renderBoardHighlights();
+      }
+
+      handleOffTap(color) {
+        if (color !== 'white' || this.phase !== 'moving' || this.turn !== 'white') return;
+        if (this.validDestinations.has('off')) {
+          const plan = this.validDestinations.get('off');
+          this.executePlayerChain(plan.steps);
+        }
+      }
+
+      handlePointTap(idx) {
+        if (this.phase !== 'moving' || this.turn !== 'white') return;
+
+        // 1. If tapped point is a valid destination for the currently selected source -> Move!
+        if (this.selectedSource !== null && this.validDestinations.has(idx)) {
+          const plan = this.validDestinations.get(idx);
+          this.executePlayerChain(plan.steps);
+          return;
+        }
+
+        // 2. Otherwise, check if tapped point has a movable White checker
+        const movable = this.getMovableSourcesForWhite();
+        if (movable.has(idx)) {
+          if (this.selectedSource === idx) {
+            this.clearSelection();
+          } else {
+            this.selectSource(idx);
+          }
+          this.renderBoardHighlights();
+          return;
+        }
+
+        // 3. Tapped elsewhere -> clear selection (unless forced on bar)
+        if (this.state.bar.white === 0) {
+          this.clearSelection();
+          this.renderBoardHighlights();
+        }
+      }
+
+      async executePlayerChain(steps) {
+        this.clearSelection();
+        this.hintMove = null;
+
+        for (const step of steps) {
+          // Save undo snapshot before each single die step
+          this.turnHistory.push({
+            state: BackgammonRules.cloneState(this.state),
+            diceRolled: this.diceRolled.map((d) => ({ ...d })),
+            hitsCount: this.match.hitsCount,
+          });
+
+          await this.performAnimatedStep('white', step);
+
+          if (this.state.off.white >= 15) {
+            this.finishRound('white');
+            return;
+          }
+        }
+
+        this.recomputePlayerLegalMoves();
+        this.renderAll();
+
+        if (this.getRemainingDiceValues().length === 0 || this.legalTurnsCache.length === 0) {
+          if (this.getRemainingDiceValues().length > 0 && this.legalTurnsCache.length === 0) {
+            this.showToast('حرکت بیشتری ممکن نیست', 1100);
+          }
+          setTimeout(() => {
+            if (this.phase === 'moving' && this.turn === 'white') {
+              this.passTurnTo('black');
+            }
+          }, 360);
+        } else if (this.state.bar.white > 0) {
+          this.selectSource('bar', false);
+          this.renderBoardHighlights();
+        }
+      }
+
+      undoLastStep() {
+        if (this.phase !== 'moving' || this.turn !== 'white' || !this.turnHistory.length) return;
+        const prev = this.turnHistory.pop();
+        this.state = prev.state;
+        this.diceRolled = prev.diceRolled;
+        this.match.hitsCount = prev.hitsCount;
+        this.clearSelection();
+        this.hintMove = null;
+        this.sfx.playSelect();
+        this.recomputePlayerLegalMoves();
+        this.renderAll();
+
+        if (this.state.bar.white > 0) {
+          this.selectSource('bar', false);
+          this.renderBoardHighlights();
+        }
+      }
+
+      showHint() {
+        if (this.phase !== 'moving' || this.turn !== 'white') return;
+        const remDice = this.getRemainingDiceValues();
+        const bestTurn = BackgammonAI.chooseBestTurn(this.state, 'white', remDice, 'hard');
+        if (!bestTurn || !bestTurn.steps.length) return;
+
+        const first = bestTurn.steps[0];
+        this.selectSource(first.from);
+        this.hintMove = { from: first.from, to: first.to };
+        this.renderBoardHighlights();
+
+        const fromText = first.from === 'bar' ? 'بار' : `خانه ${toFa(first.from + 1)}`;
+        const toText = first.to === 'off' ? 'خروج' : `خانه ${toFa(first.to + 1)}`;
+        this.showToast(`پیشنهاد استاد: ${fromText} ← ${toText}`, 1800);
+      }
+
+      /* ========================================================================
+         AI Turn Execution
+         ======================================================================== */
+      async executeAITurn() {
+        if (this.phase !== 'ai_thinking') return;
+        const remDice = this.getRemainingDiceValues();
+        const chosen = BackgammonAI.chooseBestTurn(
+          this.state,
+          'black',
+          remDice,
+          this.settings.level
+        );
+
+        if (!chosen || !chosen.steps.length) {
+          this.showToast('راه حریف بسته است! نوبت شماست', 1450);
+          setTimeout(() => this.passTurnTo('white'), 1450);
+          return;
+        }
+
+        for (const step of chosen.steps) {
+          if (this.phase !== 'ai_thinking') return;
+          await this.performAnimatedStep('black', step);
+          if (this.state.off.black >= 15) {
+            this.finishRound('black');
+            return;
+          }
+          await new Promise((r) => setTimeout(r, 170));
+        }
+
+        setTimeout(() => {
+          if (this.phase === 'ai_thinking') {
+            this.passTurnTo('white');
+          }
+        }, 280);
+      }
+
+      passTurnTo(nextColor) {
+        if (this.phase === 'round_over') return;
+        this.turn = nextColor;
+        this.turnHistory = [];
+        this.clearSelection();
+        this.hintMove = null;
+
+        if (nextColor === 'black') {
+          this.phase = 'ai_thinking';
+          this.renderAll();
+          setTimeout(() => this.rollForTurn('black'), 420);
+        } else {
+          this.phase = 'await_roll';
+          this.diceRolled = [];
+          this.renderAll();
+          if (this.settings.autoRoll) {
+            setTimeout(() => {
+              if (this.phase === 'await_roll' && this.turn === 'white') {
+                this.rollForTurn('white');
+              }
+            }, 380);
+          }
+        }
+      }
+
+      /* ========================================================================
+         Animated Checker Movement (Smooth Web Animations API Flight)
+         ======================================================================== */
+      getAnchorRect(color, loc) {
+        if (loc === 'bar') {
+          const slot = color === 'white' ? this.dom.barWhiteSlot : this.dom.barBlackSlot;
+          const lastChecker = slot.querySelector('.checker:last-child');
+          return (lastChecker || slot).getBoundingClientRect();
+        }
+        if (loc === 'off') {
+          const slot = color === 'white' ? this.dom.offWhiteSlot : this.dom.offBlackSlot;
+          return slot.getBoundingClientRect();
+        }
+        const pt = this.pointElements.get(loc);
+        if (!pt) return null;
+        const checkers = pt.stack.querySelectorAll('.checker');
+        if (checkers.length > 0) {
+          return checkers[checkers.length - 1].getBoundingClientRect();
+        }
+        return pt.root.getBoundingClientRect();
+      }
+
+      animateFlight(color, fromRect, toRect, sizePx = 34, duration = 220) {
+        return new Promise((resolve) => {
+          if (!fromRect || !toRect || !fromRect.width || !toRect.width) {
+            resolve();
+            return;
+          }
+
+          const flyer = document.createElement('div');
+          flyer.className = `flying-checker ${color}`;
+          flyer.style.width = `${sizePx}px`;
+          flyer.style.height = `${sizePx}px`;
+
+          const startX = fromRect.left + fromRect.width / 2 - sizePx / 2;
+          const startY = fromRect.top + fromRect.height / 2 - sizePx / 2;
+          const endX = toRect.left + toRect.width / 2 - sizePx / 2;
+          const endY = toRect.top + toRect.height / 2 - sizePx / 2;
+
+          flyer.style.left = `${startX}px`;
+          flyer.style.top = `${startY}px`;
+          document.body.appendChild(flyer);
+
+          const anim = flyer.animate(
+            [
+              { transform: 'translate(0px, 0px) scale(1)' },
+              {
+                transform: `translate(${(endX - startX) * 0.5}px, ${(endY - startY) * 0.5 - 10}px) scale(1.12)`,
+                offset: 0.5,
+              },
+              { transform: `translate(${endX - startX}px, ${endY - startY}px) scale(1)` },
+            ],
+            {
+              duration,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            }
+          );
+
+          anim.onfinish = () => {
+            flyer.remove();
+            resolve();
+          };
+          anim.oncancel = () => {
+            flyer.remove();
+            resolve();
+          };
+        });
+      }
+
+      async performAnimatedStep(color, step) {
+        const oppColor = color === 'white' ? 'black' : 'white';
+        const fromRect = this.getAnchorRect(color, step.from);
+        const sampleSize = Math.min(42, Math.max(24, fromRect ? fromRect.width * 0.9 : 32));
+        const hitStartRect = step.hit ? this.getAnchorRect(oppColor, step.to) : null;
+
+        // Mark one matching die as used
+        const dieEntry = this.diceRolled.find((d) => !d.used && d.value === step.die);
+        if (dieEntry) dieEntry.used = true;
+
+        if (step.hit) this.match.hitsCount += 1;
+
+        this.state = BackgammonRules.applyMove(this.state, color, step);
+        this.sfx.playMove(step.hit);
+
+        // Compute target landing rect after state update
+        this.renderBoardPieces();
+        this.renderDiceAndControls();
+        this.renderHeaderAndScores();
+
+        const toRect = this.getAnchorRect(color, step.to);
+        const flights = [this.animateFlight(color, fromRect, toRect, sampleSize, 225)];
+
+        if (step.hit && hitStartRect) {
+          const barRect = this.getAnchorRect(oppColor, 'bar');
+          flights.push(this.animateFlight(oppColor, hitStartRect, barRect, sampleSize, 260));
+        }
+
+        await Promise.all(flights);
+      }
+
+      /* ========================================================================
+         Round & Match Completion
+         ======================================================================== */
+      finishRound(winnerColor) {
+        this.phase = 'round_over';
+        this.clearSelection();
+        this.hintMove = null;
+
+        const outcome = BackgammonRules.evaluateWinType(this.state, winnerColor);
+        const ptsAwarded = this.match.targetScore === 1 ? 1 : outcome.points;
+
+        if (winnerColor === 'white') {
+          this.match.scoreWhite += ptsAwarded;
+        } else {
+          this.match.scoreBlack += ptsAwarded;
+        }
+
+        this.renderAll();
+        this.sfx.playWin(winnerColor === 'white');
+
+        const isPlayer = winnerColor === 'white';
+        const matchDone = this.isMatchFinished();
+
+        const ptsLabel =
+          this.match.targetScore === 1
+            ? outcome.label
+            : `${outcome.label} (+${toFa(ptsAwarded)} امتیاز)`;
+
+        this.dom.resBadge.textContent = ptsLabel;
+
+        if (matchDone) {
+          this.dom.resTitle.textContent = isPlayer
+            ? 'قهرمانی در مسابقه!'
+            : 'پایان مسابقه — برد هوش مصنوعی';
+          this.dom.resSubtitle.textContent =
+            this.match.targetScore === 1
+              ? `بازی یگانه با نتیجه ${outcome.label} به پایان رسید.`
+              : `مسابقه سه‌گانه در دست ${toFa(this.match.round)} به پایان رسید.`;
+          this.dom.btnResultPrimary.textContent = 'بازی دوباره';
+        } else {
+          this.dom.resTitle.textContent = isPlayer
+            ? `برد دست ${toFa(this.match.round)} برای شما!`
+            : `دست ${toFa(this.match.round)} به سود هوش مصنوعی`;
+          this.dom.resSubtitle.textContent = `اولین بازیکنی که به امتیاز ${toFa(this.match.targetScore)} برسد برنده نهایی است.`;
+          this.dom.btnResultPrimary.textContent = 'شروع دست بعدی';
+        }
+
+        this.dom.resScoreSummary.textContent = `${toFa(this.match.scoreWhite)} - ${toFa(this.match.scoreBlack)}`;
+        this.dom.resTurnsCount.textContent = toFa(this.match.turnsCount);
+        this.dom.resHitsCount.textContent = toFa(this.match.hitsCount);
+
+        setTimeout(() => {
+          this.dom.resultModal.classList.add('open');
+        }, 420);
+      }
+
+      /* ========================================================================
+         Rendering
+         ======================================================================== */
+      showToast(message, durationMs = 1500) {
+        if (this.toastTimer) clearTimeout(this.toastTimer);
+        this.dom.boardToast.textContent = message;
+        this.dom.boardToast.classList.add('visible');
+        this.toastTimer = setTimeout(() => {
+          this.dom.boardToast.classList.remove('visible');
+        }, durationMs);
+      }
+
+      renderAll(animateDice = false) {
+        this.renderHeaderAndScores();
+        this.renderBoardPieces();
+        this.renderBoardHighlights();
+        this.renderDiceAndControls(animateDice);
+      }
+
+      renderHeaderAndScores() {
+        this.dom.metaModeLabel.textContent = MODE_LABELS[this.settings.mode];
+        this.dom.metaLevelLabel.textContent = LEVEL_LABELS[this.settings.level];
+        this.dom.aiTitleLabel.textContent = `حریف (${LEVEL_LABELS[this.settings.level].replace('سطح ', '')})`;
+
+        const pips = BackgammonRules.computePips(this.state);
+        this.dom.pipWhite.textContent = `${toFa(pips.white)} پیپ`;
+        this.dom.pipBlack.textContent = `${toFa(pips.black)} پیپ`;
+
+        this.dom.scoreWhite.textContent = toFa(this.match.scoreWhite);
+        this.dom.scoreBlack.textContent = toFa(this.match.scoreBlack);
+
+        this.dom.cardWhite.classList.toggle(
+          'active-turn',
+          this.turn === 'white' && this.phase !== 'round_over'
+        );
+        this.dom.cardBlack.classList.toggle(
+          'active-turn',
+          this.turn === 'black' && this.phase !== 'round_over'
+        );
+
+        // Score indicator dots for Triple Match
+        this.dom.dotsWhite.innerHTML = '';
+        this.dom.dotsBlack.innerHTML = '';
+        const totalDots = this.match.targetScore;
+        for (let i = 0; i < totalDots; i++) {
+          const dw = document.createElement('span');
+          dw.className = `score-dot ${i < this.match.scoreWhite ? 'filled' : ''}`;
+          this.dom.dotsWhite.appendChild(dw);
+
+          const db = document.createElement('span');
+          db.className = `score-dot ${i < this.match.scoreBlack ? 'filled' : ''}`;
+          this.dom.dotsBlack.appendChild(db);
+        }
+      }
+
+      renderBoardPieces() {
+        const movableSources =
+          this.phase === 'moving' && this.turn === 'white'
+            ? this.getMovableSourcesForWhite()
+            : new Set();
+
+        for (let idx = 0; idx < 24; idx++) {
+          const { stack } = this.pointElements.get(idx);
+          stack.innerHTML = '';
+          const raw = this.state.points[idx];
+          if (raw === 0) continue;
+
+          const color = raw > 0 ? 'white' : 'black';
+          const count = Math.abs(raw);
+          const displayCount = Math.min(count, 5);
+          const isTop = idx >= 12;
+
+          for (let c = 0; c < displayCount; c++) {
+            const checker = document.createElement('div');
+            const isTopmost = c === displayCount - 1;
+            checker.className = `checker ${color}${isTopmost && movableSources.has(idx) ? ' movable-top' : ''}`;
+
+            // Slight compact spacing if 5 checkers
+            if (displayCount === 5 && c > 0) {
+              checker.style[isTop ? 'marginTop' : 'marginBottom'] = '-14%';
+            }
+
+            if (isTopmost && count > 5) {
+              const badge = document.createElement('span');
+              badge.className = 'stack-count';
+              badge.textContent = toFa(count);
+              checker.appendChild(badge);
+            }
+
+            stack.appendChild(checker);
+          }
+        }
+
+        // Render Bar slots
+        this.renderBarSlot(this.dom.barWhiteSlot, 'white', this.state.bar.white, movableSources.has('bar'));
+        this.renderBarSlot(this.dom.barBlackSlot, 'black', this.state.bar.black, false);
+
+        // Render Bear-off Trays
+        this.renderOffSlot(this.dom.offWhiteChips, this.dom.offWhiteCount, 'white', this.state.off.white);
+        this.renderOffSlot(this.dom.offBlackChips, this.dom.offBlackCount, 'black', this.state.off.black);
+      }
+
+      renderBarSlot(slotEl, color, count, isMovable) {
+        slotEl.innerHTML = '';
+        if (count <= 0) return;
+        const visible = Math.min(count, 3);
+        for (let i = 0; i < visible; i++) {
+          const ch = document.createElement('div');
+          const isLast = i === visible - 1;
+          ch.className = `checker ${color}${isLast && isMovable ? ' movable-top' : ''}`;
+          if (i > 0) ch.style.marginTop = '-24%';
+          if (isLast && count > 1) {
+            const badge = document.createElement('span');
+            badge.className = 'stack-count';
+            badge.textContent = toFa(count);
+            ch.appendChild(badge);
+          }
+          slotEl.appendChild(ch);
+        }
+      }
+
+      renderOffSlot(chipsEl, countEl, color, count) {
+        chipsEl.innerHTML = '';
+        countEl.textContent = toFa(count);
+        for (let i = 0; i < count; i++) {
+          const chip = document.createElement('div');
+          chip.className = `off-chip ${color}`;
+          chipsEl.appendChild(chip);
+        }
+      }
+
+      renderBoardHighlights() {
+        const movableSources =
+          this.phase === 'moving' && this.turn === 'white'
+            ? this.getMovableSourcesForWhite()
+            : new Set();
+
+        for (let idx = 0; idx < 24; idx++) {
+          const { root } = this.pointElements.get(idx);
+          root.classList.toggle('selectable', movableSources.has(idx));
+          root.classList.toggle('selected-source', this.selectedSource === idx);
+          root.classList.toggle('valid-target', this.validDestinations.has(idx));
+          root.classList.toggle('hint-source', this.hintMove?.from === idx);
+          root.classList.toggle('hint-target', this.hintMove?.to === idx);
+
+          const oldBadge = root.querySelector('.target-indicator');
+          if (oldBadge) oldBadge.remove();
+
+          if (this.validDestinations.has(idx)) {
+            const info = this.validDestinations.get(idx);
+            const badge = document.createElement('div');
+            badge.className = `target-indicator${info.hit ? ' hit-badge' : ''}`;
+            badge.textContent = info.label;
+            root.appendChild(badge);
+          }
+        }
+
+        // Bar highlights
+        this.dom.barWhiteSlot.classList.toggle('selectable', movableSources.has('bar'));
+        this.dom.barWhiteSlot.classList.toggle('selected-source', this.selectedSource === 'bar');
+        this.dom.barWhiteSlot.classList.toggle('hint-source', this.hintMove?.from === 'bar');
+
+        // Bear-off highlights
+        const offValid = this.validDestinations.has('off');
+        this.dom.offWhiteSlot.classList.toggle('valid-target', offValid);
+        this.dom.offWhiteSlot.classList.toggle('hint-target', this.hintMove?.to === 'off');
+
+        const oldOffBadge = this.dom.offWhiteSlot.querySelector('.target-indicator');
+        if (oldOffBadge) oldOffBadge.remove();
+
+        if (offValid) {
+          const info = this.validDestinations.get('off');
+          const badge = document.createElement('div');
+          badge.className = 'target-indicator';
+          badge.textContent = info.label;
+          this.dom.offWhiteSlot.appendChild(badge);
+        }
+      }
+
+      renderDiceAndControls(animateDice = false) {
+        const showRollBtn = this.phase === 'await_roll' && this.turn === 'white';
+        this.dom.btnRoll.style.display = showRollBtn ? 'inline-flex' : 'none';
+        this.dom.diceTray.style.display = !showRollBtn && this.diceRolled.length ? 'flex' : 'none';
+
+        this.dom.diceTray.innerHTML = '';
+        const dieColorClass = this.turn === 'white' ? 'white' : 'black';
+
+        for (const d of this.diceRolled) {
+          const dieEl = document.createElement('div');
+          dieEl.className = `die ${dieColorClass}${d.used ? ' used' : ''}${animateDice ? ' rolling' : ''}`;
+          const activePips = DIE_PIP_MAP[d.value] || [];
+          for (let cell = 0; cell < 9; cell++) {
+            const pip = document.createElement('span');
+            pip.className = `die-pip${activePips.includes(cell) ? ' on' : ''}`;
+            dieEl.appendChild(pip);
+          }
+          this.dom.diceTray.appendChild(dieEl);
+        }
+
+        this.dom.btnUndo.disabled = !(
+          this.phase === 'moving' &&
+          this.turn === 'white' &&
+          this.turnHistory.length > 0
+        );
+
+        this.dom.btnHint.disabled = !(
+          this.phase === 'moving' &&
+          this.turn === 'white' &&
+          this.legalTurnsCache.length > 0
+        );
+
+        // Status text
+        if (this.phase === 'await_roll' && this.turn === 'white') {
+          this.dom.turnStatusText.textContent = 'نوبت شما — تاس بریزید';
+        } else if (this.phase === 'moving' && this.turn === 'white') {
+          const rem = this.getRemainingDiceValues().length;
+          this.dom.turnStatusText.textContent =
+            this.state.bar.white > 0
+              ? 'ورود مهره از بار'
+              : `${toFa(rem)} حرکت باقی‌مانده`;
+        } else if (this.turn === 'black' && this.phase !== 'round_over') {
+          this.dom.turnStatusText.textContent = 'در حال حرکت حریف...';
+        } else if (this.phase === 'round_over') {
+          this.dom.turnStatusText.textContent = 'پایان دست';
+        } else {
+          this.dom.turnStatusText.textContent = 'آماده شروع';
+        }
+      }
+    }
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      window.backgammonApp = new BackgammonApp();
+    });
+  </script>
+</body>
+</html>
